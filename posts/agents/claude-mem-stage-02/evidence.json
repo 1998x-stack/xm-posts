@@ -1,0 +1,92 @@
+[
+  {
+    "id": "history",
+    "kind": "history",
+    "claim": "本阶段主题：第2阶段：Hook 驱动的生命周期，历史范围为 早期集成（历史回溯）",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "v3.5.4 README retrospective description",
+    "status": "derived",
+    "notes": "早期标签无法单独确认，按后期史料回溯"
+  },
+  {
+    "id": "feature-01",
+    "kind": "engineering_interpretation",
+    "claim": "工具之外的 SessionStart、Compact 和 Clear 能给记忆采集提供确定触发点",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "Stage 2; 生命周期入口",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-02",
+    "kind": "engineering_interpretation",
+    "claim": "压缩与清理之前提炼关键结论，可以减少会话切换后的信息丢失",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "Stage 2; 何时摘要",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-03",
+    "kind": "engineering_interpretation",
+    "claim": "一次性安装流程降低用户配置 Hook 与依赖的门槛",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "Stage 2; CLI 安装",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-04",
+    "kind": "engineering_interpretation",
+    "claim": "新 Session 通过项目定位读取一组历史摘要",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "Stage 2; 上下文回送",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-05",
+    "kind": "engineering_interpretation",
+    "claim": "观察者处理主 Agent 事件，而不是反过来联系和指挥主 Agent",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "Stage 2; Observer 单向性",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-06",
+    "kind": "engineering_interpretation",
+    "claim": "长对话需要分块提炼以遵守模型上下文上限",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "Stage 2; 分段压缩",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-07",
+    "kind": "engineering_interpretation",
+    "claim": "区分 Hook 未触发、Provider 失败和合理的零 Observation",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "Stage 2; 故障可见性",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-08",
+    "kind": "engineering_interpretation",
+    "claim": "随着会话增加，文本日志难以支持复杂条件查询和数据校验",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "Stage 2; 走向数据库",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "limits",
+    "kind": "limitation",
+    "claim": "Hook 响应必须遵守宿主协议，不能因为插件失败阻断主任务；阶段性进度不能被写成任务已完成；安装状态不等于运行成功，应有干净会话测试；过量上下文会挤占当前任务 Token；递归采集被注入的旧记忆会制造虚假新发现；跨块因果关系和最后的更正可能丢失；单靠新记忆数量无法判断成功与否；迁移后应核对源记录总量与会话关联",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "Derived engineering limitations",
+    "status": "derived",
+    "notes": "风险分析不等于已在真实部署重现"
+  }
+]

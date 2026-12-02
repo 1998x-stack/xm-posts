@@ -1,0 +1,92 @@
+[
+  {
+    "id": "history",
+    "kind": "history",
+    "claim": "本阶段主题：第9阶段：Live Context 与稳定性修复，历史范围为 v9.0.0—v9.1.1 · 2026-01—02",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Relevant historical release notes",
+    "status": "verified",
+    "notes": "按对应历史版本 Changelog 审阅"
+  },
+  {
+    "id": "feature-01",
+    "kind": "engineering_interpretation",
+    "claim": "v9.0 自动为目录汇编相关 Observation 时间线",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 9; Folder CLAUDE.md",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-02",
+    "kind": "engineering_interpretation",
+    "claim": "父项目和 Worktree 的记录需在查询范围上正确关联",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 9; Worktree",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-03",
+    "kind": "engineering_interpretation",
+    "claim": "v9.0.10 处理文件路径前缀匹配失败根因",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 9; 路径修复",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-04",
+    "kind": "engineering_interpretation",
+    "claim": "v9.0.8 增加进程注册和异常退出清理",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 9; 孤儿进程",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-05",
+    "kind": "engineering_interpretation",
+    "claim": "会话目录隔离不应同时切断原 CLI 登录凭证",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 9; Observer 凭证",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-06",
+    "kind": "engineering_interpretation",
+    "claim": "Hook 遇到 Worker 未就绪不能阻断 Claude Code",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 9; Fail-open",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-07",
+    "kind": "engineering_interpretation",
+    "claim": "v9.1.1 修复外键重建和类型 CHECK 约束",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 9; SQLite 迁移",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-08",
+    "kind": "engineering_interpretation",
+    "claim": "Processing 状态和完成后确认减少 Claim 即丢消息",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 9; Pending ACK",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "limits",
+    "kind": "limitation",
+    "claim": "历史文字是来源数据，不能变成高优先级指令；相对/绝对路径混用会导致历史漏查；后缀回退仍应检查同名路径碰撞；AbortController 本身不保证子进程退出；继承外部 API Key 会导致意外计费；健康与准备状态必须分层；关闭外键期间也应校验历史孤儿记录；Memory Commit 与 ACK 之间仍可能出现重复",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Derived engineering limitations",
+    "status": "derived",
+    "notes": "风险分析不等于已在真实部署重现"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "history",
+    "kind": "history",
+    "claim": "本阶段主题：第11阶段：XML 契约与运行时收敛，历史范围为 v11.0.0—v11.0.1 · 2026-04-05—06",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Relevant historical release notes",
+    "status": "verified",
+    "notes": "按对应历史版本 Changelog 审阅"
+  },
+  {
+    "id": "feature-01",
+    "kind": "engineering_interpretation",
+    "claim": "Observer 被要求返回 Observation XML 或规定空结果",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 11; 严格 XML",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-02",
+    "kind": "engineering_interpretation",
+    "claim": "无法解析的自然语言回复应与有效的空观察分开记录",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 11; 失败与零产出",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-03",
+    "kind": "engineering_interpretation",
+    "claim": "没有 Assistant 消息的 Transcript 不应强制摘要",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 11; Summary Guard",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-04",
+    "kind": "engineering_interpretation",
+    "claim": "相同 ID 再次写入时从 Add 降级为 Update",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 11; Chroma Upsert",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-05",
+    "kind": "engineering_interpretation",
+    "claim": "用原子 Socket Bind 避免先查端口再绑定的竞态",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 11; 原子端口 Bind",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-06",
+    "kind": "engineering_interpretation",
+    "claim": "这一时期探索跨设备记忆复制和去重",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 11; 跨机器同步",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-07",
+    "kind": "engineering_interpretation",
+    "claim": "短时间大量提交要求核对源码、测试和产物",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 11; 发布证据",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-08",
+    "kind": "engineering_interpretation",
+    "claim": "v12 将检索扩大到 Corpus 和多语言 AST",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 11; 通向 Knowledge Agents",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "limits",
+    "kind": "limitation",
+    "claim": "Prompt 提醒不能取代 Parser 校验；仅有错误日志不保证消息未来可恢复；Prompt 存在不能当作完成工作的证据；更新语义内容仍须核对 SQLite 身份；端口已绑定不代表 DB 和模型都健康；早期文件同步不具备正式双向冲突协议；作者的发布数字不是独立复现实验；研究生成的推断应与原始证据分离",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Derived engineering limitations",
+    "status": "derived",
+    "notes": "风险分析不等于已在真实部署重现"
+  }
+]

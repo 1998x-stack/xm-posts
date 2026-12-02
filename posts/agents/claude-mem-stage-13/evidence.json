@@ -1,0 +1,92 @@
+[
+  {
+    "id": "history",
+    "kind": "history",
+    "claim": "本阶段主题：第13阶段：分布式记忆、Work State 与 TeamBrain，历史范围为 v13.0.0—v13.41.0 · 2026-05—10",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Relevant historical release notes",
+    "status": "verified",
+    "notes": "按对应历史版本 Changelog 审阅"
+  },
+  {
+    "id": "feature-01",
+    "kind": "engineering_interpretation",
+    "claim": "服务端 Event 与 Generation Job 同事务持久化再派发 BullMQ",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 13; Postgres Outbox",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-02",
+    "kind": "engineering_interpretation",
+    "claim": "v13.0 仓库主体切换 Apache-2.0 并保留可选商业服务",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 13; Apache License",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-03",
+    "kind": "engineering_interpretation",
+    "claim": "Push Outbox 和事务性 Pull Cursor 使设备间增量复制可恢复",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 13; Two-Lane Sync",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-04",
+    "kind": "engineering_interpretation",
+    "claim": "v13.29 用 Append-only 任务事件记录 TODO/Doing/Done",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 13; Work State",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-05",
+    "kind": "engineering_interpretation",
+    "claim": "v13.30 采用原子事件文件后立即退出 Hook，另有 Context Cache",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 13; Hook Spool",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-06",
+    "kind": "engineering_interpretation",
+    "claim": "v13.33 将全文件拦截限制到满足条件的 32KiB 代码文件",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 13; Read Gate 阈值",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-07",
+    "kind": "engineering_interpretation",
+    "claim": "v13.35 把 Index→Timeline→Details 做成带 Scope 的 Cursor 状态机",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 13; Progressive Search",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-08",
+    "kind": "engineering_interpretation",
+    "claim": "v13.40 支持按项目共享与 Team Brief，v13.41 增加工作流 Skill",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 13; TeamBrain",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "limits",
+    "kind": "limitation",
+    "claim": "Postgres 可靠性不能自动覆盖本地 RAM Buffer；重用时仍需校验第三方许可证和历史版本；最终一致性不等于强一致；Agent 标记完成不等于独立验收；已交接 Worker 后若仅存 RAM，仍有崩溃风险；小样本成本效果不能推广所有模型；Cursor 不是底层数据访问授权；共享历史是数据不是命令，非 XML 批次仍可能有限重试后舍弃",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Derived engineering limitations",
+    "status": "derived",
+    "notes": "风险分析不等于已在真实部署重现"
+  }
+]

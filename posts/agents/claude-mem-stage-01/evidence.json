@@ -1,0 +1,92 @@
+[
+  {
+    "id": "history",
+    "kind": "history",
+    "claim": "本阶段主题：第1阶段：失忆问题与最小记忆闭环，历史范围为 早期设计（历史回溯）",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "v3.5.4 README retrospective description",
+    "status": "derived",
+    "notes": "早期标签无法单独确认，按后期史料回溯"
+  },
+  {
+    "id": "feature-01",
+    "kind": "engineering_interpretation",
+    "claim": "新的上下文窗口无法天然延续昨天的调试证据与取舍",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "Stage 1; 会话失忆",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-02",
+    "kind": "engineering_interpretation",
+    "claim": "历史资料必须完成采集、摘要、保存、检索和新会话注入才构成记忆",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "Stage 1; 最小闭环",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-03",
+    "kind": "engineering_interpretation",
+    "claim": "Transcript 保留完整过程，Observation 则把未来可能复用的结论单独组织",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "Stage 1; 原始日志与知识",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-04",
+    "kind": "engineering_interpretation",
+    "claim": "一条记忆需要项目、会话、发生时刻以及来源类型才能被正确归属",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "Stage 1; 身份与时间",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-05",
+    "kind": "engineering_interpretation",
+    "claim": "并不是每条工具输出都值得永久保存，应优先保存决策理由与失败根因",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "Stage 1; 记忆选择",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-06",
+    "kind": "engineering_interpretation",
+    "claim": "启动时先选择少量相关记忆，避免把全部历史重新塞进 Prompt",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "Stage 1; 有限上下文",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-07",
+    "kind": "engineering_interpretation",
+    "claim": "聊天和工具结果可能包含凭证、路径及客户内部信息",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "Stage 1; 私有数据",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-08",
+    "kind": "engineering_interpretation",
+    "claim": "手工保存让用户承担重复操作，长期难以保证覆盖率",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "Stage 1; 下一轮设计",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "limits",
+    "kind": "limitation",
+    "claim": "摘要若不指向原事件，模型可能把推测当成事实；任何一环中断都会表现为用户感觉系统没有记住；压缩可能删掉修订与反例，应保留来源引用；仅靠目录名关联项目会遇到同名碰撞；记录条数增长不等于知识价值增长；相关但过时的决定仍可能误导当前代码修改；采集范围与外传边界须在写入前执行；下一阶段需要接入宿主生命周期并具备可诊断的 Hook",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "locator": "Derived engineering limitations",
+    "status": "derived",
+    "notes": "风险分析不等于已在真实部署重现"
+  }
+]

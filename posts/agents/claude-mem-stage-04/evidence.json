@@ -1,0 +1,92 @@
+[
+  {
+    "id": "history",
+    "kind": "history",
+    "claim": "本阶段主题：第4阶段：Worker、FTS5 与 MCP 搜索服务，历史范围为 v4.0.0—v4.3.4 · 2025-10—11",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Relevant historical release notes",
+    "status": "verified",
+    "notes": "按对应历史版本 Changelog 审阅"
+  },
+  {
+    "id": "feature-01",
+    "kind": "engineering_interpretation",
+    "claim": "SessionStart 自动启动服务减少手工配置",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Stage 4; Worker 自启动",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-02",
+    "kind": "engineering_interpretation",
+    "claim": "按概念、文件、会话及类型搜索比单一模糊文本查询更精确",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Stage 4; FTS5 查询",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-03",
+    "kind": "engineering_interpretation",
+    "claim": "claude-mem:// 引用让 Agent 回到特定观察或会话",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Stage 4; 引用 URI",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-04",
+    "kind": "engineering_interpretation",
+    "claim": "常驻 Worker 依赖可控的启动、退出和异常恢复",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Stage 4; PM2 与进程管理",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-05",
+    "kind": "engineering_interpretation",
+    "claim": "v4.0.0 更改数据位置且未承诺旧库自动迁移",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Stage 4; v3→v4 数据路径",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-06",
+    "kind": "engineering_interpretation",
+    "claim": "v4.1 把会话结束视作标记而不是立刻杀死后台任务",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Stage 4; 结束时清理",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-07",
+    "kind": "engineering_interpretation",
+    "claim": "v4.1.1 修复按概念、类型和文件查询的 limit/offset 问题",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Stage 4; 工具分页",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-08",
+    "kind": "engineering_interpretation",
+    "claim": "FTS5 只能提供词面能力，v5 加入语义索引与 Viewer",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Stage 4; 走向 Chroma",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "limits",
+    "kind": "limitation",
+    "claim": "端口监听成功不等于数据库与 Observer 已准备好；FTS5 不保证自然语言语义相似召回；来源存在不代表来源结论真实；环境缺少 PM2 或重复 Spawn 会令服务不可用；不能把新版空库误当成历史数据成功迁移；尾部摘要仍可能被过早中断；不正确的分页会让 Agent 错以为没有证据；新增索引意味着需要考虑双写一致性",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Derived engineering limitations",
+    "status": "derived",
+    "notes": "风险分析不等于已在真实部署重现"
+  }
+]
