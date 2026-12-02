@@ -1,0 +1,65 @@
+[
+  {
+    "id": "S1",
+    "claim": "SFT minimizes demonstration negative log-likelihood; supervised instruction training follows standard token cross-entropy.",
+    "kind": "paper",
+    "source_url": "https://arxiv.org/abs/2203.02155",
+    "locator": "§3 Methods",
+    "status": "verified",
+    "notes": "The tutorial gives a pedagogical scalar example, not a reproduction of InstructGPT experiments."
+  },
+  {
+    "id": "S2",
+    "claim": "Human preference rankings can train a reward model using pairwise preference likelihood.",
+    "kind": "paper",
+    "source_url": "https://arxiv.org/abs/2203.02155",
+    "locator": "§3.2 Reward Model",
+    "status": "verified",
+    "notes": "Actual feedback ranking collection and reward model scoring are model- and dataset-dependent."
+  },
+  {
+    "id": "S3",
+    "claim": "The clipped PPO surrogate uses a ratio between updated and rollout policy likelihoods.",
+    "kind": "paper",
+    "source_url": "https://arxiv.org/abs/1707.06347",
+    "locator": "§3 Clipped Surrogate Objective",
+    "status": "verified",
+    "notes": "Clip modifies the surrogate objective; it is not a hard bound on model output probabilities."
+  },
+  {
+    "id": "S4",
+    "claim": "In RLHF a reference-policy KL regularizer is conceptually distinct from PPO's old-policy ratio.",
+    "kind": "derived",
+    "source_url": "https://arxiv.org/abs/2203.02155",
+    "locator": "§3.3 PPO Training",
+    "status": "derived",
+    "notes": "Comparison of PPO and RLHF objectives; different implementations can distribute the penalty differently."
+  },
+  {
+    "id": "S5",
+    "claim": "KL-regularized expected reward admits an analytic reward-tilted optimum over unrestricted policies.",
+    "kind": "paper",
+    "source_url": "https://arxiv.org/abs/2305.18290",
+    "locator": "§4 and Appendix",
+    "status": "verified",
+    "notes": "Requires positive reference-policy support, beta>0 and idealized optimization over distributions."
+  },
+  {
+    "id": "S6",
+    "claim": "Reward differences remove prompt-only normalization constants and yield direct preference optimization.",
+    "kind": "paper",
+    "source_url": "https://arxiv.org/abs/2305.18290",
+    "locator": "§4 DPO formulation",
+    "status": "verified",
+    "notes": "Depends on Bradley–Terry preference modeling and chosen KL regularization form."
+  },
+  {
+    "id": "S7",
+    "claim": "Toy probabilities and 0/1-quality explanations demonstrate loss behavior.",
+    "kind": "illustration",
+    "source_url": "https://arxiv.org/abs/2305.18290",
+    "locator": "Pedagogical derivation based on §4",
+    "status": "illustrative",
+    "notes": "Numbers are invented exclusively for reproducible teaching, never presented as reported results."
+  }
+]

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="group-relative-title group-relative-desc" data-export="group-relative.svg"><title id="group-relative-title">从单一奖励到同题多次采样</title><desc id="group-relative-desc">一组四条回答得到奖励一、一、零、零，形成正负相对优势</desc>
+<rect width="760" height="290" rx="15" fill="#f3f9f6"/>
+<text x="30" y="36" fill="#203035" font-family="system-ui" font-size="19" font-weight="700">同一道数学题，采样四种推理</text>
+<rect x="24" y="65" width="166" height="60" rx="12" fill="#fff" stroke="#a5c6bd"/><text x="107" y="98" text-anchor="middle" fill="#244e50" font-size="18">Prompt x</text>
+<path d="M190 95H237 M235 95V230" fill="none" stroke="#638a87" stroke-width="2.5"/>
+<g font-family="system-ui" text-anchor="middle" font-size="16" font-weight="650"><rect x="266" y="61" width="111" height="61" rx="10" fill="#d8f4e8"/><text x="321" y="86" fill="#1b6159">轨迹 A</text><text x="321" y="107" fill="#1b6159">R = 1</text><rect x="391" y="61" width="111" height="61" rx="10" fill="#d8f4e8"/><text x="446" y="86" fill="#1b6159">轨迹 B</text><text x="446" y="107" fill="#1b6159">R = 1</text><rect x="516" y="61" width="111" height="61" rx="10" fill="#fff0e7"/><text x="571" y="86" fill="#9e543a">轨迹 C</text><text x="571" y="107" fill="#9e543a">R = 0</text><rect x="642" y="61" width="94" height="61" rx="10" fill="#fff0e7"/><text x="688" y="86" fill="#9e543a">轨迹 D</text><text x="688" y="107" fill="#9e543a">R = 0</text></g>
+<path d="M321 122V152 M446 122V152 M571 122V152 M688 122V152" stroke="#6c8f8b" stroke-width="2.3"/>
+<rect x="269" y="154" width="465" height="66" rx="11" fill="#e9e6fb" stroke="#b1a8de"/><text x="501" y="182" text-anchor="middle" fill="#4c448d" font-size="19" font-family="system-ui" font-weight="700">计算组内均值与标准差</text><text x="501" y="207" text-anchor="middle" fill="#4c448d" font-size="16">A = [ +1, +1, −1, −1 ]</text>
+<text x="29" y="257" font-size="15" fill="#486d6a">不训练 Critic，而是让同题回答互为比较基线</text>
+</svg>
