@@ -3144,5 +3144,35 @@
       "src": "assets/sequence-ratio.svg",
       "caption": "GSPO 将逐 Token 概率比汇总为序列几何平均后统一裁剪"
     }
+  },
+  {
+    "slug": "react-vs-reflexion",
+    "title": "ReAct vs Reflexion：为什么它们看起来一样？",
+    "subtitle": "用密室逃脱任务，亲眼看懂步内行动循环与跨尝试经验记忆的本质差别",
+    "category": "agents",
+    "topic": "reflection",
+    "status": "published",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "reading_minutes": 19,
+    "tags": [
+      "ReAct",
+      "Reflexion",
+      "Reasoning and Acting",
+      "Reflection",
+      "Episodic Memory",
+      "Verbal Reinforcement Learning",
+      "Agent Design Patterns",
+      "Agent Feedback",
+      "Agent Loops",
+      "Interactive Simulator"
+    ],
+    "summary": "通过一个确定性的密室逃脱交互模拟，从 Thought–Action–Observation 到 Actor–Evaluator–Self-reflection–Memory 的跨尝试闭环，解释为什么 ReAct 和 Reflexion 看似相同却作用在不同的时间尺度；并用 Coding Agent 案例、原始论文和可执行最小教学模型区分实时纠错与经验复用。",
+    "paper": "https://arxiv.org/abs/2303.11366",
+    "illustration": "react-vs-reflexion",
+    "cover": {
+      "src": "assets/two-loop-architecture.svg",
+      "caption": "上层 ReAct 在单次尝试内反复行动与观察；下层 Reflexion 将任务反馈写成记忆，供下一次尝试复用"
+    }
   }
 ]

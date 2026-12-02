@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="通过密室逃脱与编程任务，逐步比较 ReAct 与 Reflexion 的信息流、执行循环、评价与跨次记忆。">
+<title>ReAct 与 Reflexion：为什么它们看起来一样？</title>
+<style>
+:root{--paper:#fffdf9;--ink:#203035;--muted:#53676d;--line:#d9e4df;--teal:#147f80;--teal-soft:#d7f0e9;--coral:#c96848;--coral-soft:#fae9df;--purple:#7461ba;--purple-soft:#eae5f8;--gold:#916c22;--gold-soft:#fbefcf;--panel:#f7faf8;--shadow:0 12px 32px rgba(28,63,54,.055);--sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;--serif:"Iowan Old Style","Noto Serif SC","Songti SC",Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}a{color:var(--teal);text-underline-offset:3px}a:hover{color:#0e6264}p{margin:0 0 1.2em}h1,h2,h3{font-family:var(--serif);line-height:1.36;letter-spacing:-.02em}h1{font-size:clamp(2.65rem,5vw,4.35rem);margin:20px 0 24px;font-weight:700}h2{font-size:clamp(1.68rem,2.7vw,2.15rem);margin:0 0 22px}h3{font-size:1.22rem;margin:1.65em 0 .7em}strong{font-weight:700}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}code{font-size:.86em;background:#f0f4f1;border:1px solid #e3ebe6;border-radius:4px;padding:.08em .3em}pre{overflow-x:auto;background:#192f34;color:#f0faf7;border-radius:14px;padding:23px 25px;font-size:13px;line-height:1.85;white-space:pre}pre code{background:transparent;color:inherit;border:0;padding:0;font-size:inherit}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--teal);outline-offset:4px}::selection{background:#cae9df}.skip-link{position:absolute;top:-100px;left:8px;background:var(--ink);color:white;padding:8px 16px;z-index:100}.skip-link:focus{top:8px}
+.layout{max-width:1250px;margin:0 auto;display:grid;grid-template-columns:213px minmax(0,820px);column-gap:72px;padding:0 36px 100px}.toc{position:sticky;top:42px;align-self:start;height:max-content;padding-top:70px;font-size:12px;line-height:1.7;color:var(--muted)}.toc strong{display:block;font-size:13px;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:16px}.toc a{display:block;text-decoration:none;color:var(--muted);padding:8px 0 8px 12px;border-left:2px solid transparent}.toc a:hover,.toc a:focus{color:var(--teal);border-left-color:var(--teal)}article{min-width:0}.article-header{padding:86px 0 58px;border-bottom:1px solid var(--line)}.eyebrow,.number{font-family:var(--sans);text-transform:uppercase;letter-spacing:.2em;color:var(--teal);font-size:11px;font-weight:800}.eyebrow .dot{margin:0 10px;color:#93aa9f}.dek{font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.8;color:#42585d;max-width:700px}.lede{font-size:1.12em;line-height:1.9}section{padding-top:66px;scroll-margin-top:25px}.section-title{display:flex;align-items:baseline;gap:18px}.section-title .number{flex:0 0 auto}.sentence{font-family:var(--serif);font-size:clamp(1.36rem,2.4vw,1.88rem);line-height:1.7;border-left:4px solid var(--teal);padding:9px 0 9px 23px;margin:25px 0 30px}.highlight-teal{color:var(--teal)}.highlight-purple{color:var(--purple)}.highlight-coral{color:var(--coral)}.note{background:#f4f8f5;border-left:3px solid var(--teal);padding:16px 20px;color:#3f5a56;font-size:.92em;margin:22px 0 30px}.warn{border-left-color:var(--coral);background:#fcf3ee}.small{font-size:13px;color:var(--muted)}.small-tight{font-size:12px;color:var(--muted);line-height:1.55}.figure{margin:32px 0 22px;border:1px solid var(--line);background:white;border-radius:16px;padding:18px;box-shadow:var(--shadow)}.figure figcaption{font-size:13px;color:var(--muted);line-height:1.7;margin:13px 6px 2px}.diagram-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain}.diagram-scroll>svg{display:block;width:100%;min-width:680px;height:auto}.diagram-hint{display:none;font-size:11px;color:var(--muted);margin:5px}.comparison{width:100%;border-collapse:collapse;margin:25px 0;font-size:14px;line-height:1.72}.comparison th,.comparison td{text-align:left;padding:15px 13px;border-bottom:1px solid var(--line);vertical-align:top}.comparison th{font-size:12px;color:var(--muted);letter-spacing:.03em}.comparison td:first-child{font-weight:700;min-width:110px}.comparison tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:2px 9px;background:var(--teal-soft);color:var(--teal);border-radius:99px;font-size:11px;font-weight:700;vertical-align:middle;line-height:1.7}.pill-purple{background:var(--purple-soft);color:var(--purple)}.pill-coral{background:var(--coral-soft);color:var(--coral)}.grids{display:grid;grid-template-columns:1fr 1fr;gap:16px}.micro-card{border:1px solid var(--line);background:#fff;border-radius:14px;padding:20px;box-shadow:var(--shadow)}.micro-card h3{margin:0 0 12px}.micro-card p:last-child{margin-bottom:0}.subtle-strong{display:block;font-weight:700;color:var(--ink);font-size:14px;margin-bottom:7px}.math-box{border:1px solid #e2eae5;background:#f8faf7;border-radius:12px;text-align:center;padding:22px;margin:24px 0}.math-box math{font-size:1.22rem}.math-scroll{overflow-x:auto;width:100%}.formula-label{font-size:12px;color:var(--muted);margin:0 0 7px}.flow-list{padding-left:22px}.flow-list li{margin:0 0 10px}.key-line{border-top:1px solid var(--line);padding:22px 0 0;margin-top:28px;font-weight:650;font-size:1.08rem}
+/* interactive scene */
+.lab{border:1px solid #cfe1d9;border-radius:18px;background:#fbfdfc;box-shadow:0 14px 45px rgba(26,76,59,.065);overflow:hidden;margin:30px 0}.lab-head{padding:24px 26px 0}.lab-head h3{margin:0 0 6px;font-size:1.36rem}.lab-head p{font-size:13px;color:var(--muted);margin-bottom:20px}.lab-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 26px 20px}.tabs{display:inline-flex;border:1px solid #cddfd6;border-radius:11px;background:white;padding:4px;gap:4px}.tab{border:0;border-radius:8px;background:transparent;color:#506a67;font-weight:700;font-size:13px;padding:8px 15px;min-width:91px}.tab[aria-pressed="true"]{background:#d7f0e9;color:#106b6d}.mem-toggle{display:flex;gap:8px;align-items:center;font-size:12px;color:#455c59}.mem-toggle input{width:17px;height:17px;accent-color:var(--purple)}.mem-toggle.is-disabled{opacity:.42}.lab-body{display:grid;grid-template-columns:minmax(0,1fr) 265px;border-top:1px solid #e3eee7}.room-pane{padding:24px 24px 16px;min-width:0}.room-pane svg{width:100%;height:auto;display:block;max-height:320px}.room-pane .scene-desc{font-size:12px;color:#5d706c;margin:12px 0 0}.lab-detail{border-left:1px solid #e3eee7;background:white;padding:23px 20px;min-width:0}.stage{font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--teal);text-transform:uppercase;margin-bottom:10px}.stage.reflection{color:var(--purple)}.stage.failed{color:var(--coral)}.stage.finished{color:#137c59}.step-title{font-family:var(--serif);font-size:1.3rem;font-weight:700;line-height:1.45;margin:0 0 10px;min-height:54px}.step-body{font-size:13px;line-height:1.8;color:#415955;margin:0 0 13px}.log-tag{font-size:11px;letter-spacing:.09em;color:var(--muted);font-weight:800;display:block}.observation{border-radius:8px;padding:10px 12px;background:#edf5f2;border-left:3px solid var(--teal);font-size:13px;line-height:1.65}.memory{margin-top:15px;border:1px solid #d9d1f2;background:#f5f2ff;border-radius:10px;padding:11px 12px;color:#55448f;font-size:12px;line-height:1.7;min-height:78px}.memory strong{display:block;margin-bottom:3px;font-size:11px;letter-spacing:.04em}.memory.empty{background:#f6f7f6;color:#7b8c85;border:1px dashed #cfdad3}.memory.hidden-in-mode{opacity:.4}.lab-footer{border-top:1px solid #e3eee7;padding:14px 25px 17px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.step-buttons{display:flex;gap:7px}.ctrl{background:white;border:1px solid #bfd2c9;color:#1d615a;border-radius:9px;padding:8px 14px;font-size:12px;font-weight:700}.ctrl.primary{background:var(--teal);border-color:var(--teal);color:white}.ctrl:disabled{opacity:.37;cursor:not-allowed}.progress-track{height:5px;background:#e5efe9;border-radius:99px;overflow:hidden;flex:1;min-width:65px;max-width:160px}.progress-fill{height:100%;width:0;background:var(--teal);transition:width .2s}.counter{font-size:12px;color:var(--muted);white-space:nowrap}.outcome{font-size:12px;margin-top:12px;padding:11px 14px;background:#f0f7f3;color:#336458;border-radius:9px;line-height:1.7}.counterexample{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:24px 0}.counterexample>div{background:white;border-radius:12px;padding:18px;border:1px solid var(--line)}.counterexample h3{font-family:var(--sans);font-size:14px;margin:0 0 9px}.counterexample p{font-size:13px;color:var(--muted);margin:0}.dev-capsule{font-size:12px;letter-spacing:.03em;color:var(--muted);border-top:1px solid var(--line);padding-top:13px;margin-top:12px}.diagram-label{font-size:13px;font-weight:700}.paper-links{padding:0;list-style:none}.paper-links li{padding:17px 0;border-bottom:1px solid var(--line)}.paper-links li:last-child{border-bottom:0}.paper-links em{font-size:13px;color:var(--muted);font-style:normal}.end{margin:65px 0 0;background:#edf5ef;border:1px solid #d2e5d9;border-radius:18px;padding:30px 33px;font-family:var(--serif);font-size:1.35rem;line-height:1.8}.end p{margin:0}.site-footer{border-top:1px solid var(--line);margin-top:55px;padding-top:17px;color:#748680;font-size:11px}
+#roomScene .scene-lit{transition:fill .25s,opacity .25s}#roomScene .locked{fill:#f6edda}#roomScene .unlocked{fill:#d5efe4}#roomScene .focus-drawer,#roomScene .focus-painting,#roomScene .focus-door{opacity:0;transition:opacity .2s}#roomScene .focus-on{opacity:1!important}#roomScene .state-text{font-family:var(--sans);font-weight:650;fill:#36504b;font-size:14px}
+@media(max-width:1120px){.layout{column-gap:35px;padding:0 25px 85px;grid-template-columns:175px minmax(0,820px)}.toc{font-size:11px}}@media(max-width:900px){.layout{display:block;max-width:830px;padding:0 25px 80px}.toc{position:relative;top:auto;padding:20px 0 5px;display:flex;gap:9px;overflow-x:auto;white-space:nowrap;border-bottom:1px solid var(--line)}.toc strong{display:none}.toc a{flex:0 0 auto;display:inline-block;border-left:0;border-bottom:2px solid transparent;padding:5px 10px}.toc a:hover{border-left:0;border-bottom-color:var(--teal)}.article-header{padding:48px 0 44px}section{padding-top:55px}}@media(max-width:650px){body{font-size:15.5px;line-height:1.85}.layout{padding:0 18px 65px}.grids,.counterexample{grid-template-columns:1fr}.lab-head{padding:20px 16px 0}.lab-toolbar{padding:0 16px 15px}.lab-body{display:block}.room-pane{padding:16px 18px}.lab-detail{border-left:0;border-top:1px solid #e3eee7;padding:18px}.step-title{min-height:auto}.lab-footer{padding:13px 16px}.comparison{font-size:12px;display:block;overflow-x:auto;white-space:normal}.comparison th,.comparison td{padding:12px 8px}.figure{padding:9px}.diagram-hint{display:block}h1{font-size:2.35rem}.sentence{padding-left:14px}.end{padding:21px 19px;font-size:1.15rem}pre{font-size:11px;padding:15px}.section-title{gap:9px}.comparison td:first-child{min-width:80px}}@media(max-width:400px){.layout{padding-left:16px;padding-right:16px}.tab{min-width:77px;padding:8px 10px}.lab-toolbar{align-items:flex-start}.mem-toggle{padding-top:6px}.room-pane svg{max-height:240px}.lab-footer{justify-content:start}.progress-track{max-width:80px}.section-title .number{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}@media print{body{font-size:12pt;background:white}.layout{display:block;padding:0}.toc,.skip-link,.lab-toolbar,.lab-footer{display:none!important}.article-header{padding:0 0 25px}section{padding-top:28px;break-inside:auto}.figure,.lab{box-shadow:none;break-inside:avoid}.lab-body{display:block}.lab-detail{border:0}.room-pane svg{max-height:210px}.diagram-scroll{overflow:visible}.diagram-scroll>svg{min-width:0}.end{break-inside:avoid}a{color:#244b4c}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">跳转到正文</a>
+<div class="layout">
+  <nav class="toc" aria-label="文章目录">
+    <strong>ReAct × Reflexion</strong>
+    <a href="#puzzle">01 · 为什么看着一样？</a>
+    <a href="#mechanism">02 · 两层循环</a>
+    <a href="#playground">03 · 亲手试一试</a>
+    <a href="#mechanics">04 · 本质差别</a>
+    <a href="#implementation">05 · 工程实现</a>
+    <a href="#limits">06 · 适用边界</a>
+    <a href="#references">07 · 原始论文</a>
+  </nav>
+  <main id="content"><article>
+  <header class="article-header">
+    <div class="eyebrow">Agent 设计模式 <span class="dot">·</span> 交互式解读</div>
+    <h1>ReAct 与 Reflexion：<br>为什么它们看起来一样？</h1>
+    <p class="dek">它们都会尝试、发现错误、调整行为。区别不在于“能不能反思”，而在于<strong>反馈被用在什么时候，以及是否跨越一次任务尝试被保存下来</strong>。</p>
+    <p class="small">ReAct：Yao 等，2022 / ICLR 2023　·　Reflexion：Shinn 等，NeurIPS 2023</p>
+  </header>
+
+  <section id="puzzle" aria-labelledby="puzzle-h">
+    <div class="section-title"><span class="number">01</span><h2 id="puzzle-h">为什么你会觉得它们一样？</h2></div>
+    <p class="lede">想象你把一个 AI Agent 放进密室。房间里只有三样东西：<strong>密码门、抽屉和画框</strong>。抽屉里藏着钥匙，钥匙打不开门，却能打开画框机关。画框后面藏着正确密码。</p>
+    <div class="sentence">Agent 找到钥匙，开不了门。<br>它能不能改变主意，转去调查画框？</div>
+    <p>当然能。<a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct</a> 就允许模型根据环境的观察结果不断调整后续行动；而 <a href="https://arxiv.org/abs/2303.11366" target="_blank" rel="noopener">Reflexion</a> 同样具备这种能力。因此，单凭“看到了错误就修正”，分不出二者。</p>
+    <div class="counterexample">
+      <div><span class="subtle-strong">在任务执行过程中</span><p>“钥匙与门锁不匹配，下一步去检查画框。”<br><span class="pill">ReAct 也能做到</span></p></div>
+      <div><span class="subtle-strong">一整次任务失败之后</span><p>“我上次反复尝试开门，浪费了时间。下次优先探索其他机关。”<br><span class="pill pill-purple">Reflexion 的重点</span></p></div>
+    </div>
+    <div class="note"><strong>先排除一个误解：</strong>Reflexion 不是“比 ReAct 更会反思的模型”。二者不是互斥类别；Reflexion 的 Actor 完全可以采用 ReAct 方式执行任务。</div>
+  </section>
+
+  <section id="mechanism" aria-labelledby="mechanism-h">
+    <div class="section-title"><span class="number">02</span><h2 id="mechanism-h">同样是循环，但嵌套层级不同</h2></div>
+    <p>ReAct 的单位是<strong>一个行动步骤</strong>。Reflexion 额外组织了<strong>多次完整的任务尝试（trial）</strong>，在尝试之间生成语言反思，并把反思写入下一次尝试可读取的记忆。</p>
+    <figure class="figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="ReAct 和 Reflexion 的两层执行架构，可横向滚动">
+      <svg data-export="two-loop-architecture.svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img" aria-labelledby="loops-title loops-desc">
+        <title id="loops-title">ReAct 步内循环与 Reflexion 跨尝试循环的比较图</title>
+        <desc id="loops-desc">上半部分 ReAct 在 Thought、Action、Observation 之间反复迭代；下半部分 Reflexion 包含 Actor Trial、Evaluator、Self-reflection、Episodic Memory 和再次尝试。两者是可组合的不同层级。</desc>
+        <defs><marker id="arrow-teal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#147f80"/></marker><marker id="arrow-purple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7461ba"/></marker></defs>
+        <rect x="12" y="12" width="936" height="172" rx="18" fill="#f5faf7" stroke="#cce5d9"/>
+        <text x="36" y="48" font-size="21" font-weight="700" fill="#203035">ReAct · 一个 trial 内部</text>
+        <text x="36" y="71" font-size="13" fill="#53676d">环境观察驱动下一步行动</text>
+        <g font-size="20" font-weight="600" text-anchor="middle" fill="#203035">
+          <rect x="63" y="93" width="197" height="61" rx="11" fill="#d7f0e9" stroke="#147f80"/>
+          <text x="161" y="130">Thought / 推理</text>
+          <rect x="380" y="93" width="197" height="61" rx="11" fill="#fae9df" stroke="#c96848"/>
+          <text x="478" y="130">Action / 行动</text>
+          <rect x="697" y="93" width="197" height="61" rx="11" fill="#d7f0e9" stroke="#147f80"/>
+          <text x="795" y="130">Observation / 观察</text>
+        </g>
+        <path d="M260 122H374 M577 122H691" fill="none" stroke="#147f80" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+        <path d="M795 154V173H161V158" fill="none" stroke="#147f80" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#arrow-teal)"/>
+        <rect x="12" y="207" width="936" height="230" rx="18" fill="#f8f6fd" stroke="#dbd4f3"/>
+        <text x="36" y="245" font-size="21" font-weight="700" fill="#203035">Reflexion · 多个 trial 之间</text>
+        <text x="36" y="268" font-size="13" fill="#53676d">将整次执行的反馈转化为可复用的语言经验</text>
+        <g font-size="16" text-anchor="middle" font-weight="600" fill="#203035">
+          <rect x="40" y="295" width="155" height="58" rx="11" fill="#d7f0e9" stroke="#147f80"/>
+          <text x="117" y="320">Actor</text><text x="117" y="339" font-size="12">Trial 1</text>
+          <rect x="232" y="295" width="155" height="58" rx="11" fill="#fae9df" stroke="#c96848"/>
+          <text x="310" y="330">Evaluator</text>
+          <rect x="425" y="295" width="155" height="58" rx="11" fill="#eae5f8" stroke="#7461ba"/>
+          <text x="503" y="320">Self-reflection</text><text x="503" y="339" font-size="12">失败经验</text>
+          <rect x="618" y="295" width="155" height="58" rx="11" fill="#eae5f8" stroke="#7461ba"/>
+          <text x="696" y="320">Episodic</text><text x="696" y="339" font-size="12">Memory</text>
+          <rect x="792" y="295" width="135" height="58" rx="11" fill="#d7f0e9" stroke="#147f80"/>
+          <text x="859" y="320">Actor</text><text x="859" y="339" font-size="12">Trial 2</text>
+        </g>
+        <g stroke="#7461ba" stroke-width="2.5" fill="none" marker-end="url(#arrow-purple)"><path d="M195 325H226"/><path d="M387 325H419"/><path d="M580 325H612"/><path d="M773 325H786"/></g>
+        <path d="M857 353V392H117V358" fill="none" stroke="#7461ba" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow-purple)"/>
+        <text x="485" y="414" text-anchor="middle" font-size="13" fill="#7461ba">下一次尝试也可以再次执行 ReAct 内循环</text>
+      </svg>
+      </div>
+      <div class="diagram-hint">在手机上左右滑动查看完整图形。</div>
+      <figcaption>图 1. 两者可组合：ReAct 描述 Actor 内部的“推理—行动—观察”交替；Reflexion 描述 Actor、Evaluator、Self-Reflection 与情景记忆在多个 trial 间如何协作。图中 Trial 2 返回新 trial 的箭头表示可继续多轮，并不要求必然无限循环。</figcaption>
+    </figure>
+    <div class="grids">
+      <div class="micro-card"><span class="pill">局部循环</span><h3>ReAct</h3><p>重点在 <strong>step t → step t+1</strong>：每个观察都可能修正下一步决策。</p></div>
+      <div class="micro-card"><span class="pill pill-purple">跨次循环</span><h3>Reflexion</h3><p>重点在 <strong>trial k → trial k+1</strong>：上一轮的总结被用来改变下一轮策略。</p></div>
+    </div>
+  </section>
+
+  <section id="playground" aria-labelledby="playground-h">
+    <div class="section-title"><span class="number">03</span><h2 id="playground-h">自己走一遍：同一间密室</h2></div>
+    <p>下面不是语言模型的实时生成，而是<strong>固定的、可重复的教学轨迹</strong>：用相同房间规则展示“根据即时观察继续行动”和“失败后保存反思，再次尝试”的区别。点击「下一步」观察 Actor 如何改变决策。</p>
+    <div class="lab" id="simulation">
+      <div class="lab-head"><h3>密室任务模拟器</h3><p>目标：在任务预算内找到 4 位密码并打开门。钥匙藏在抽屉里；画框机关与密码门是两个不同的锁。</p></div>
+      <div class="lab-toolbar">
+        <div class="tabs" role="group" aria-label="选择 Agent 设计模式">
+          <button class="tab" type="button" data-mode="react" aria-pressed="true">ReAct</button>
+          <button class="tab" type="button" data-mode="reflexion" aria-pressed="false">Reflexion</button>
+        </div>
+        <label class="mem-toggle is-disabled" id="memWrap"><input id="memoryEnabled" type="checkbox" checked disabled> 下轮读取上次经验</label>
+      </div>
+      <div class="lab-body">
+        <div class="room-pane">
+          <svg id="roomScene" viewBox="0 0 500 310" role="img" aria-labelledby="room-title room-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="room-title">密室环境状态</title><desc id="room-desc">左侧抽屉可以找到钥匙，中间画框机关隐藏密码，右侧门需要四位密码。随操作阶段更新状态。</desc>
+            <rect x="2" y="2" width="496" height="306" rx="15" fill="#f7f4eb" stroke="#e4dfd2"/>
+            <path d="M20 258H480" stroke="#b4aa93" stroke-width="2"/>
+            <path d="M130 26V252 M325 26V252" stroke="#ede7dc" stroke-width="2" stroke-dasharray="4 7"/>
+            <text x="74" y="38" font-size="15" text-anchor="middle" font-weight="700" fill="#59706a">抽屉</text>
+            <text x="235" y="38" font-size="15" text-anchor="middle" font-weight="700" fill="#59706a">画框</text>
+            <text x="407" y="38" font-size="15" text-anchor="middle" font-weight="700" fill="#59706a">密码门</text>
+            <rect x="32" y="148" width="100" height="92" rx="5" fill="#d6b891" stroke="#997854" stroke-width="2"/>
+            <rect id="drawerPart" x="38" y="172" width="88" height="43" rx="4" fill="#e9d4b3" stroke="#997854" stroke-width="2"/>
+            <rect x="72" y="188" width="22" height="6" rx="3" fill="#937553"/>
+            <path class="focus-drawer" id="drawerGlow" d="M25 142H138V247H25Z" stroke="#147f80" stroke-width="6" fill="none" stroke-linejoin="round"/>
+            <text class="state-text" x="82" y="280" text-anchor="middle" id="drawerStatus">未搜索</text>
+            <rect x="171" y="68" width="131" height="139" rx="7" fill="#a78955" stroke="#80623a" stroke-width="2"/>
+            <rect id="picturePart" x="180" y="78" width="113" height="120" rx="3" fill="#dce9dd" stroke="#fffdf7" stroke-width="6"/>
+            <path d="M190 161L218 117L242 144L261 108L285 164Z" fill="#7ca89a" opacity=".86"/>
+            <circle cx="214" cy="105" r="12" fill="#f3c67b"/>
+            <path class="focus-painting" id="paintingGlow" d="M164 61H309V214H164Z" stroke="#7461ba" stroke-width="6" fill="none"/>
+            <text class="state-text" x="236" y="280" text-anchor="middle" id="paintingStatus">待调查</text>
+            <rect id="doorPart" x="348" y="64" width="117" height="192" rx="7" fill="#8c9186" stroke="#5a695f" stroke-width="3"/>
+            <rect x="359" y="76" width="94" height="168" rx="3" fill="#a2a89a"/>
+            <rect x="367" y="126" width="50" height="43" rx="5" fill="#243e3e"/>
+            <g fill="#8fbeb7" opacity=".95"><circle cx="378" cy="138" r="3"/><circle cx="388" cy="138" r="3"/><circle cx="398" cy="138" r="3"/><circle cx="378" cy="148" r="3"/><circle cx="388" cy="148" r="3"/><circle cx="398" cy="148" r="3"/><circle cx="378" cy="158" r="3"/><circle cx="388" cy="158" r="3"/><circle cx="398" cy="158" r="3"/></g>
+            <circle cx="441" cy="159" r="6" fill="#d6c8a0"/>
+            <path class="focus-door" id="doorGlow" d="M341 57H472V263H341Z" stroke="#c96848" stroke-width="6" fill="none"/>
+            <text class="state-text" x="408" y="280" text-anchor="middle" id="doorStatus">未解锁</text>
+            <rect x="16" y="10" rx="6" width="103" height="25" fill="#fffdf9" stroke="#e0e7df"/>
+            <text x="68" y="27" text-anchor="middle" fill="#36554e" font-size="12" id="keyStatus">钥匙：无</text>
+          </svg>
+          <p class="scene-desc">环境状态由当前步骤更新。紫色高亮代表画框，青色代表抽屉，橙色代表密码门。</p>
+          <div class="outcome" id="stepTakeaway" aria-live="polite">观察与行动在同一次尝试内交替进行。</div>
+        </div>
+        <div class="lab-detail" aria-live="polite" aria-atomic="true">
+          <div class="stage" id="stage">ReAct · Trial 1</div>
+          <div class="step-title" id="stepTitle">进入密室</div>
+          <div class="step-body" id="reasonText"></div>
+          <span class="log-tag">ACTION → OBSERVATION</span>
+          <div class="observation" id="observationText"></div>
+          <div class="memory empty" id="memoryPanel"><strong>EPISODIC MEMORY</strong><span id="memoryText">尚无跨次尝试的反思记忆。</span></div>
+        </div>
+      </div>
+      <div class="lab-footer">
+        <div class="step-buttons"><button type="button" class="ctrl" id="resetBtn">↺ 重置</button><button type="button" class="ctrl" id="prevBtn">上一步</button><button type="button" class="ctrl primary" id="nextBtn">下一步 →</button></div>
+        <div class="progress-track" role="progressbar" aria-label="案例演示进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="stepCounter" class="counter">1 / 6</span>
+      </div>
+    </div>
+    <p class="small">实验提示：先完整播放 ReAct，再切换 Reflexion。到达 Trial 2 时，关掉「下轮读取上次经验」，观察为什么失败模式会重现。这里人为固定了不同策略，<strong>不是</strong>公平的性能对比实验，也不代表 Reflexion 必然比 ReAct 更强。</p>
+  </section>
+
+  <section id="mechanics" aria-labelledby="mechanics-h">
+    <div class="section-title"><span class="number">04</span><h2 id="mechanics-h">真正的差别：反馈进入了哪里？</h2></div>
+    <p>ReAct 把<strong>即时环境观测</strong>加入当前任务上下文。Reflexion 在尝试结束后使用评价信号生成<strong>可复用的语言反思</strong>，再把它带进新的尝试。这就是两个机制最关键的时间跨度差别。</p>
+    <table class="comparison">
+      <thead><tr><th>维度</th><th><span class="highlight-teal">ReAct</span></th><th><span class="highlight-purple">Reflexion</span></th></tr></thead>
+      <tbody>
+      <tr><td>循环单位</td><td>一次行动 step</td><td>一整次尝试 trial</td></tr>
+      <tr><td>重要反馈</td><td>Observation：工具和环境返回</td><td>Evaluator feedback：当前尝试的结果与错误</td></tr>
+      <tr><td>改变什么</td><td>当前任务的下一步行动</td><td>下一轮尝试的策略、提示和注意事项</td></tr>
+      <tr><td>是否需要记忆</td><td>有当前轨迹上下文即可；原模式不要求跨轮反思记忆</td><td>情景记忆是论文核心组成</td></tr>
+      <tr><td>模型参数</td><td>不以更新权重为前提</td><td>原论文用语言反馈改进行为，不依赖权重更新</td></tr>
+      <tr><td>二者的关系</td><td>可担任 Reflexion 的 Actor 执行机制</td><td>可以在外层包裹 ReAct Actor</td></tr>
+      </tbody>
+    </table>
+    <h3>最小的数学抽象</h3>
+    <div class="math-box">
+      <div class="formula-label">ReAct：用当前轨迹与观察选择下一步行动</div>
+      <div class="math-scroll" role="region" tabindex="0" aria-label="ReAct 动作选择公式，可横向滚动">
+        <math display="block" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="a 下标 t 等于 policy theta 作用于 h 下标 t，g"><msub><mi>a</mi><mi>t</mi></msub><mo>=</mo><msub><mi>π</mi><mi>θ</mi></msub><mo>(</mo><msub><mi>h</mi><mi>t</mi></msub><mo>,</mo><mi>g</mi><mo>)</mo></math>
+      </div>
+      <div class="small">h<sub>t</sub>：当前试验中截至第 t 步的行动与观察历史；g：目标。此式为教学抽象，不是论文的专属训练损失。</div>
+    </div>
+    <div class="math-box">
+      <div class="formula-label">Reflexion：把上一轮评价转换为下次尝试可读取的记忆</div>
+      <div class="math-scroll" role="region" tabindex="0" aria-label="Reflexion 经验记忆更新公式，可横向滚动">
+        <math display="block" xmlns="http://www.w3.org/1998/Math/MathML" aria-label="m 下标 k 加一等于 update 作用于 m 下标 k 和 reflect 作用于 trial k 与 feedback k"><msub><mi>m</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>Update</mi><mo>(</mo><msub><mi>m</mi><mi>k</mi></msub><mo>,</mo><mi>Reflect</mi><mo>(</mo><msub><mi>τ</mi><mi>k</mi></msub><mo>,</mo><msub><mi>f</mi><mi>k</mi></msub><mo>)</mo><mo>)</mo></math>
+      </div>
+      <div class="small">τ<sub>k</sub>：第 k 次完整执行轨迹；f<sub>k</sub>：评价反馈；m<sub>k</sub>：可供下一轮使用的语言记忆。此式为概念模型。</div>
+    </div>
+    <p class="key-line">把 ReAct 看成“执行时的闭环控制”，把 Reflexion 看成“多次尝试之间的经验更新”，就不会再被它们表面的相似性迷惑。</p>
+  </section>
+
+  <section id="implementation" aria-labelledby="implementation-h">
+    <div class="section-title"><span class="number">05</span><h2 id="implementation-h">落到代码上：只多了一层外循环</h2></div>
+    <p>下面是一个简化的结构示例，不是原论文的完整复现。它刻意保留相同的 Actor：Reflexion 只是给 Actor 的多次尝试增加评价、语言反思和记忆。</p>
+    <pre><code># ReAct：在一次 trial 中循环行动
+
+def react_actor(task, memory=""):
+    history = []
+    for step in range(MAX_STEPS):
+        action = policy(task, history, memory)
+        observation = environment.step(action)
+        history.append((action, observation))
+        if observation.done:
+            break
+    return history
+
+# Reflexion：为同一个 Actor 增加 trial 外循环
+
+def reflexion(task):
+    memory = []
+    for trial in range(MAX_TRIALS):
+        trajectory = react_actor(task, memory)
+        feedback = evaluator(trajectory)
+        if feedback.success:
+            return trajectory
+        reflection = reflect(trajectory, feedback)
+        memory.append(reflection)
+    return {"status": "budget_exhausted", "memory": memory}</code></pre>
+    <p>更严格的工程实现需要把 <code>environment</code> 的状态在各次 trial 开始时明确重置，并且控制步数、调用预算、记忆长度与评估器可信度。这样才能证明变化来自“经验被读取”，而非环境状态残留。</p>
+    <div class="grids">
+      <div class="micro-card"><span class="subtle-strong">可验证的最小实验</span><p>对比同一个失败策略：开启 / 关闭上一轮记忆。保持环境、工具、预算与 Actor 逻辑一致；检查 Trial 2 的行动序列是否变化。</p></div>
+      <div class="micro-card"><span class="subtle-strong">实际 Coding Agent</span><p>Trial 1 只盯着报错行，反复修改失败；Evaluator 指出接口契约未满足；反思记录“先查看调用方与 Schema”；Trial 2 重新规划。</p></div>
+    </div>
+    <figure class="figure">
+      <div class="diagram-scroll" tabindex="0" role="region" aria-label="外循环结构示意，可横向滚动">
+      <svg data-export="nested-agent-runtime.svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 315" role="img" aria-labelledby="runtime-title runtime-desc">
+      <title id="runtime-title">把 ReAct Actor 放进 Reflexion 外循环</title><desc id="runtime-desc">外框是 Reflexion Trial Loop，内部 ReAct Actor 包含多轮 reasoning-action-observation，Evaluator 决定是否通过，否则由 Reflection 生成语言经验存入 Memory 后进入下一个 trial。</desc>
+      <defs><marker id="rt-teal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#147f80"/></marker><marker id="rt-purple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7461ba"/></marker></defs>
+      <rect x="12" y="13" width="907" height="287" rx="20" fill="#f6f3fd" stroke="#d5ccf1" stroke-width="2"/>
+      <text x="35" y="47" font-size="20" fill="#5d4ea0" font-weight="700">Reflexion：Trial Loop</text>
+      <rect x="35" y="77" width="461" height="178" rx="16" fill="#f2fbf6" stroke="#a9d7c2" stroke-width="2"/>
+      <text x="56" y="107" fill="#147f80" font-size="17" font-weight="700">Actor：ReAct Loop</text>
+      <g fill="#d7f0e9" stroke="#147f80"><rect x="53" y="134" width="124" height="58" rx="8"/><rect x="199" y="134" width="124" height="58" rx="8"/><rect x="345" y="134" width="124" height="58" rx="8"/></g>
+      <g font-size="16" fill="#203035" text-anchor="middle" font-weight="600"><text x="115" y="168">Reason</text><text x="261" y="168">Act</text><text x="407" y="168">Observe</text></g>
+      <path d="M177 163H194 M323 163H340" fill="none" stroke="#147f80" stroke-width="2.3" marker-end="url(#rt-teal)"/>
+      <path d="M407 192V228H115V197" fill="none" stroke="#147f80" stroke-dasharray="5 4" stroke-width="2" marker-end="url(#rt-teal)"/>
+      <rect x="544" y="124" width="145" height="69" rx="11" fill="#fae9df" stroke="#c96848"/>
+      <text x="617" y="152" font-size="16" fill="#203035" text-anchor="middle" font-weight="700">Evaluator</text>
+      <text x="617" y="173" font-size="12" fill="#53676d" text-anchor="middle">任务是否成功？</text>
+      <path d="M496 160H539" stroke="#7461ba" stroke-width="2.4" marker-end="url(#rt-purple)"/>
+      <rect x="746" y="124" width="151" height="69" rx="11" fill="#eae5f8" stroke="#7461ba"/>
+      <text x="821" y="152" font-size="16" fill="#203035" font-weight="700" text-anchor="middle">Reflection</text>
+      <text x="821" y="172" font-size="12" fill="#53676d" text-anchor="middle">写下失败教训</text>
+      <path d="M689 160H741" stroke="#7461ba" stroke-width="2.4" marker-end="url(#rt-purple)"/>
+      <rect x="746" y="226" width="151" height="48" rx="10" fill="#eae5f8" stroke="#7461ba"/>
+      <text x="821" y="255" font-size="15" fill="#203035" font-weight="700" text-anchor="middle">Memory</text>
+      <path d="M821 193V221" stroke="#7461ba" stroke-width="2.4" marker-end="url(#rt-purple)"/>
+      <path d="M746 249H710V286H77V259" stroke="#7461ba" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#rt-purple)"/>
+      </svg>
+      </div>
+      <div class="diagram-hint">在手机上左右滑动查看完整图形。</div>
+      <figcaption>图 2. 推荐的组合方式：ReAct 控制一次任务内部的工具交互；Reflexion 将评价、反思与记忆放在外层。蓝绿色框代表 Actor 内循环，紫色区域代表跨 trial 的反馈信息。</figcaption>
+    </figure>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-h">
+    <div class="section-title"><span class="number">06</span><h2 id="limits-h">别把概念分得过于绝对</h2></div>
+    <p>真实工程里，ReAct 可以自己维护跨任务记忆；Reflexion 的 Actor 也可能不是 ReAct。两个论文给出的不是互斥的软件接口，而是关注不同层次的设计思路。</p>
+    <table class="comparison"><thead><tr><th>你遇到的现象</th><th>应该怎样判断</th></tr></thead><tbody>
+    <tr><td>工具返回错误，模型换了工具</td><td>符合 ReAct 运行时调整；不足以证明有 Reflexion。</td></tr>
+    <tr><td>一次运行结束后总结失败原因</td><td>出现 Reflection，但是否具备 Reflexion 还要看经验是否进入下一次尝试。</td></tr>
+    <tr><td>下轮开始时读取上次失败总结</td><td>更符合 Reflexion 的核心结构：反馈 → 语言经验 → 记忆 → 下一次尝试。</td></tr>
+    <tr><td>Agent 自己说“已成功”</td><td>不等于真实成功；评价器应有客观测试或外部验证。</td></tr>
+    </tbody></table>
+    <div class="note warn"><strong>重要限制：</strong>记忆不是总能带来改进。错误的评价、过度自信的反思、环境变化或历史经验污染，都可能让下一次尝试变差。论文机制提供了改进路径，不保证每次任务成功。</div>
+  </section>
+
+  <section id="references" aria-labelledby="references-h">
+    <div class="section-title"><span class="number">07</span><h2 id="references-h">回到原始论文</h2></div>
+    <ol class="paper-links">
+      <li><strong>Yao et al. (2022; ICLR 2023).</strong> <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct: Synergizing Reasoning and Acting in Language Models</a><br><em>研究重点：交错生成推理轨迹和任务动作，利用外部观察更新行动计划。</em></li>
+      <li><strong>Shinn et al. (NeurIPS 2023).</strong> <a href="https://proceedings.neurips.cc/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html" target="_blank" rel="noopener">Reflexion: Language Agents with Verbal Reinforcement Learning</a><br><em>研究重点：Actor、Evaluator 与 Self-Reflection，借助 episodic memory 将语言反思带进后续任务尝试。</em></li>
+    </ol>
+    <p class="small">本文中的密室、密码 4826、试验轨迹与简化代码均为教学构造，并非两篇论文中的原始实验、实验数据或复现实验结果。相关机制请以论文正文和附录为准。</p>
+  </section>
+
+  <div class="end"><p><strong>记住这个心智模型：</strong><br><span class="highlight-teal">ReAct 是“边做边调整”</span>；<span class="highlight-purple">Reflexion 是“做完复盘，把经验带到下一次”</span>。<br>把它们叠起来，便得到一个既能行动，也能从失败经验中改善下一次尝试的 Agent。</p></div>
+  <footer class="site-footer">延伸阅读 · ReAct (2022/2023) · Reflexion (2023)</footer>
+  </article></main>
+</div>
+<script>
+(function(){'use strict';
+  const memoryLesson='上次钥匙与门锁不匹配后仍反复尝试开门，耗尽预算。下次先检查画框的隐藏机关。';
+  const reactSteps=[
+    {stage:'ReAct · Trial 1',title:'进入密室',reason:'Reason：先观察房间布局，再寻找线索。',obs:'Observation：看到抽屉、画框和四位密码门。',state:{},focus:'',tip:'当前观察决定下一步行动：先搜索抽屉。'},
+    {stage:'ReAct · Trial 1',title:'打开抽屉',reason:'Reason：抽屉最可能藏有可用物品。',obs:'Action：打开抽屉 → 找到一把小钥匙。',state:{key:true,drawer:true},focus:'drawer',tip:'Action 给出环境观察，Agent 得到了新的信息。'},
+    {stage:'ReAct · Trial 1',title:'尝试用钥匙开门',reason:'Reason：门是出口，先验证钥匙能否直接开门。',obs:'Action：钥匙插不进密码门的锁孔。',state:{key:true,drawer:true},focus:'door',tip:'失败只是当前步骤的 Observation，并不要求结束 trial。'},
+    {stage:'ReAct · Trial 1',title:'改变行动方向',reason:'Reason：钥匙不匹配，应该调查其他可能的钥匙孔。',obs:'Action：检查画框 → 发现背后有个小机关。',state:{key:true,drawer:true,found:true},focus:'painting',tip:'关键：ReAct 可以在同一次 trial 中依据新观察改变计划。'},
+    {stage:'ReAct · Trial 1',title:'打开画框机关',reason:'Reason：小钥匙也许是为画框准备的。',obs:'Action：使用钥匙 → 画框打开，密码 4826 出现。',state:{key:true,drawer:true,found:true,frame:true,code:true},focus:'painting',tip:'环境又返回新的线索：这次是密码。'},
+    {stage:'finished',title:'输入密码，成功逃脱',reason:'Reason：已经获得四位数字，可以尝试解锁。',obs:'Action：输入 4826 → 门打开。',state:{key:true,drawer:true,found:true,frame:true,code:true,escape:true},focus:'door',tip:'ReAct 在 Trial 1 内就完成了任务；这里没有跨次反思记忆。'}
+  ];
+  const firstTrial=[
+    {stage:'Reflexion · Trial 1',title:'进入同一间密室',reason:'Actor：这次采用一种容易固着在门锁上的策略。',obs:'Observation：看到抽屉、画框和密码门。',state:{},focus:'',tip:'Reflexion 的 Actor 也可以按 ReAct 方式行动。'},
+    {stage:'Reflexion · Trial 1',title:'打开抽屉',reason:'Reason：先拿到可能有用的物品。',obs:'Action：打开抽屉 → 找到钥匙。',state:{key:true,drawer:true},focus:'drawer',tip:'目前和 ReAct 路径相似。'},
+    {stage:'Reflexion · Trial 1',title:'钥匙开不了门',reason:'Reason：试试直接开门。',obs:'Observation：钥匙与门锁不匹配。',state:{key:true,drawer:true},focus:'door',tip:'即时失败观察本身并不保证 Agent 会做出明智调整。'},
+    {stage:'Reflexion · Trial 1',title:'错误地反复尝试',reason:'Reason：可能是插入角度不对，再试一次。',obs:'Observation：仍然打不开。',state:{key:true,drawer:true},focus:'door',tip:'同一错误被重复：这是一条刻意设计的失败策略轨迹。'},
+    {stage:'Reflexion · Trial 1',title:'继续浪费行动预算',reason:'Reason：尝试更多开锁方式。',obs:'Observation：门仍保持关闭，没有发现新线索。',state:{key:true,drawer:true},focus:'door',tip:'工具反馈存在，但行动选择依旧不好。'},
+    {stage:'failed',title:'预算耗尽，Trial 1 失败',reason:'Evaluator：任务未完成。错误轨迹集中在无效的门锁尝试上。',obs:'Feedback：success = false；没有找到画框机关。',state:{key:true,drawer:true},focus:'door',tip:'Reflexion 的外循环现在接管：评价整次尝试，而不是只看上一步。'}
+  ];
+  const reflectionStep={stage:'reflection',title:'反思并保存经验',reason:'Self-Reflection：错误不在于“找不到钥匙”，而在于对钥匙的用途形成了固化假设。',obs:'Memory update：写入一条自然语言经验，供 Trial 2 读取。',state:{},focus:'painting',memory:true,tip:'这是核心差别：反馈被压缩成语言经验，并跨 trial 持久保留。'};
+  const secondWithMemory=[
+    {stage:'Reflexion · Trial 2',title:'重启后读取经验',reason:'Actor：读取上次教训。遇到钥匙不匹配时，应转而搜索画框机关。',obs:'Observation：环境回到初始状态；记忆没有被重置。',state:{},focus:'painting',memory:true,tip:'环境状态重置，但上一轮的经验仍在：这是跨 trial 记忆。'},
+    {stage:'Reflexion · Trial 2',title:'重新取得钥匙',reason:'Reason：先拿到抽屉中的钥匙。',obs:'Action：打开抽屉 → 找到钥匙。',state:{key:true,drawer:true},focus:'drawer',memory:true,tip:'行动的前半段没有变化；策略差异体现在后续选择。'},
+    {stage:'Reflexion · Trial 2',title:'不再执着于门锁',reason:'Reason：上次失败源于重复试门；这次立即调查画框。',obs:'Action：检查画框 → 找到隐藏钥匙孔。',state:{key:true,drawer:true,found:true},focus:'painting',memory:true,tip:'上一轮的语言经验直接影响下一步行动。'},
+    {stage:'Reflexion · Trial 2',title:'打开画框，获取密码',reason:'Reason：用钥匙开启画框机关。',obs:'Observation：画框后面写着 4826。',state:{key:true,drawer:true,found:true,frame:true,code:true},focus:'painting',memory:true,tip:'新策略避开了反复试门的低效路径。'},
+    {stage:'finished',title:'Trial 2 成功',reason:'Reason：输入画框后的四位密码。',obs:'Action：输入 4826 → 门打开；Evaluator：success = true。',state:{key:true,drawer:true,found:true,frame:true,code:true,escape:true},focus:'door',memory:true,tip:'教学示例中，经验被读取后第二次尝试成功；这不等于论文的性能保证。'}
+  ];
+  const secondWithoutMemory=[
+    {stage:'Reflexion · Trial 2',title:'重启，但不读取经验',reason:'Actor：记忆通道被关闭，只能重新采用原来的策略。',obs:'Observation：环境回到初始状态。',state:{},focus:'',memory:false,tip:'用开关做受控对照：不改变环境，只禁用跨 trial 经验。'},
+    {stage:'Reflexion · Trial 2',title:'再次打开抽屉',reason:'Reason：先拿到钥匙。',obs:'Observation：找到同一把钥匙。',state:{key:true,drawer:true},focus:'drawer',memory:false,tip:'相同输入、相同策略，得到相同的行动前缀。'},
+    {stage:'Reflexion · Trial 2',title:'再次尝试直接开门',reason:'Reason：认为钥匙应该用于门锁。',obs:'Observation：钥匙仍然不匹配。',state:{key:true,drawer:true},focus:'door',memory:false,tip:'没有经验提醒，Agent 又走回了旧路径。'},
+    {stage:'Reflexion · Trial 2',title:'重复无效尝试',reason:'Reason：继续改变插入方式。',obs:'Observation：门仍无法打开。',state:{key:true,drawer:true},focus:'door',memory:false,tip:'即时反馈不足以打破这个固定策略。'},
+    {stage:'failed',title:'Trial 2 再次失败',reason:'Evaluator：预算用完，依然没有发现画框机关。',obs:'Feedback：success = false。',state:{key:true,drawer:true},focus:'door',memory:false,tip:'不是所有 Agent 不读记忆都会失败；这里只演示同一固定策略在此环境中的后果。'}
+  ];
+  let mode='react', idx=0;
+  const $=id=>document.getElementById(id);
+  const modeButtons=document.querySelectorAll('[data-mode]');
+  const memoryEnabled=$('memoryEnabled');
+  function sequence(){return mode==='react'?reactSteps:[...firstTrial,reflectionStep,...(memoryEnabled.checked?secondWithMemory:secondWithoutMemory)];}
+  function update(){
+    const seq=sequence();idx=Math.min(Math.max(idx,0),seq.length-1);const s=seq[idx];
+    $('stage').textContent=s.stage==='finished'?'任务成功':s.stage==='failed'?'Trial 未通过':s.stage==='reflection'?'Reflexion · 经验写入':s.stage;
+    $('stage').className='stage'+(s.stage==='finished'?' finished':s.stage==='failed'?' failed':s.stage==='reflection'?' reflection':'');
+    $('stepTitle').textContent=s.title;$('reasonText').textContent=s.reason;$('observationText').textContent=s.obs;$('stepTakeaway').textContent=s.tip;
+    const st=s.state||{};$('keyStatus').textContent='钥匙：'+(st.key?'已取得':'无');$('drawerStatus').textContent=st.drawer?'已搜索':'未搜索';$('paintingStatus').textContent=st.frame?'密码：4826':st.found?'发现机关':'待调查';$('doorStatus').textContent=st.escape?'已打开':st.code?'可输入密码':'未解锁';
+    $('drawerPart').setAttribute('fill',st.drawer?'#b6d9c9':'#e9d4b3');$('picturePart').setAttribute('fill',st.frame?'#eae5f8':'#dce9dd');$('doorPart').setAttribute('fill',st.escape?'#a5d7c0':'#8c9186');
+    for(const name of ['drawer','painting','door'])$(name+'Glow').classList.toggle('focus-on',s.focus===name);
+    const memoryVisible=mode==='reflexion' && (idx>=firstTrial.length);const memory=$('memoryPanel');
+    memory.classList.toggle('empty',!memoryVisible);memory.classList.toggle('hidden-in-mode',mode==='react');
+    $('memoryText').textContent=mode==='react'?'当前轨迹只在本次演示内使用；未设置跨次反思记忆。':!memoryVisible?'等待 Trial 1 结束并生成自我反思。':memoryEnabled.checked?memoryLesson:'记忆已写入，但在 Trial 2 中被禁用，因此不会影响 Actor。';
+    $('prevBtn').disabled=idx===0;$('nextBtn').disabled=idx===seq.length-1;$('stepCounter').textContent=(idx+1)+' / '+seq.length;
+    const percent=Math.round(idx/(seq.length-1)*100);$('progressFill').style.width=percent+'%';$('progress').setAttribute('aria-valuenow',String(percent));
+  }
+  modeButtons.forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.mode;idx=0;modeButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));memoryEnabled.disabled=mode==='react';$('memWrap').classList.toggle('is-disabled',mode==='react');update();}));
+  $('nextBtn').addEventListener('click',()=>{idx++;update();});$('prevBtn').addEventListener('click',()=>{idx--;update();});$('resetBtn').addEventListener('click',()=>{idx=0;update();});
+  memoryEnabled.addEventListener('change',()=>{const limit=firstTrial.length+1;if(idx>=limit)idx=limit;update();});
+  update();
+  window.__demoState=()=>({mode,index:idx,total:sequence().length,stage:$('stage').textContent,title:$('stepTitle').textContent,memory:memoryEnabled.checked});
+})();
+</script>
+</body>
+</html>
