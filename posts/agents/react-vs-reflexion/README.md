@@ -3,7 +3,7 @@
 交互解读 ReAct (Yao et al., 2022/2023) 与 Reflexion (Shinn et al., NeurIPS 2023)，重点区分单次任务内部的 Thought–Action–Observation 反馈与跨次尝试的评估、反思和情景记忆。
 
 - 打开 `index.html`：密室情境中的 ReAct/Reflexion 模式切换、轨迹步进和记忆开关。全部图文与交互本地运行。
-- `assets/*.svg`：正文两幅教学图的独立版本，用于封面和单独预览。
+- `assets/*.svg`：双层循环、嵌套运行时及密室场景三幅独立 SVG，用于封面和单独预览。
 - `evidence.json`：论文机制与教学简化的出处台账。
 - `demo.py`、`test_demo.py`：不调用 LLM 的确定性示例，`python -m pytest -q test_demo.py`。
 

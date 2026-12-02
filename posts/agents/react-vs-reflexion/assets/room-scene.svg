@@ -1,0 +1,33 @@
+<svg id="roomScene" viewBox="0 0 500 310" role="img" aria-labelledby="room-title room-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="room-title">密室环境状态</title><desc id="room-desc">左侧抽屉可以找到钥匙，中间画框机关隐藏密码，右侧门需要四位密码。随操作阶段更新状态。</desc><style>
+.focus-drawer,.focus-painting,.focus-door{opacity:0}
+.state-text{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-weight:650;fill:#36504b;font-size:14px}
+.locked{fill:#f6edda}.unlocked{fill:#d5efe4}
+</style>
+            <rect x="2" y="2" width="496" height="306" rx="15" fill="#f7f4eb" stroke="#e4dfd2"/>
+            <path d="M20 258H480" stroke="#b4aa93" stroke-width="2"/>
+            <path d="M130 26V252 M325 26V252" stroke="#ede7dc" stroke-width="2" stroke-dasharray="4 7"/>
+            <text x="74" y="38" font-size="15" text-anchor="middle" font-weight="700" fill="#59706a">抽屉</text>
+            <text x="235" y="38" font-size="15" text-anchor="middle" font-weight="700" fill="#59706a">画框</text>
+            <text x="407" y="38" font-size="15" text-anchor="middle" font-weight="700" fill="#59706a">密码门</text>
+            <rect x="32" y="148" width="100" height="92" rx="5" fill="#d6b891" stroke="#997854" stroke-width="2"/>
+            <rect id="drawerPart" x="38" y="172" width="88" height="43" rx="4" fill="#e9d4b3" stroke="#997854" stroke-width="2"/>
+            <rect x="72" y="188" width="22" height="6" rx="3" fill="#937553"/>
+            <path class="focus-drawer" id="drawerGlow" d="M25 142H138V247H25Z" stroke="#147f80" stroke-width="6" fill="none" stroke-linejoin="round"/>
+            <text class="state-text" x="82" y="280" text-anchor="middle" id="drawerStatus">未搜索</text>
+            <rect x="171" y="68" width="131" height="139" rx="7" fill="#a78955" stroke="#80623a" stroke-width="2"/>
+            <rect id="picturePart" x="180" y="78" width="113" height="120" rx="3" fill="#dce9dd" stroke="#fffdf7" stroke-width="6"/>
+            <path d="M190 161L218 117L242 144L261 108L285 164Z" fill="#7ca89a" opacity=".86"/>
+            <circle cx="214" cy="105" r="12" fill="#f3c67b"/>
+            <path class="focus-painting" id="paintingGlow" d="M164 61H309V214H164Z" stroke="#7461ba" stroke-width="6" fill="none"/>
+            <text class="state-text" x="236" y="280" text-anchor="middle" id="paintingStatus">待调查</text>
+            <rect id="doorPart" x="348" y="64" width="117" height="192" rx="7" fill="#8c9186" stroke="#5a695f" stroke-width="3"/>
+            <rect x="359" y="76" width="94" height="168" rx="3" fill="#a2a89a"/>
+            <rect x="367" y="126" width="50" height="43" rx="5" fill="#243e3e"/>
+            <g fill="#8fbeb7" opacity=".95"><circle cx="378" cy="138" r="3"/><circle cx="388" cy="138" r="3"/><circle cx="398" cy="138" r="3"/><circle cx="378" cy="148" r="3"/><circle cx="388" cy="148" r="3"/><circle cx="398" cy="148" r="3"/><circle cx="378" cy="158" r="3"/><circle cx="388" cy="158" r="3"/><circle cx="398" cy="158" r="3"/></g>
+            <circle cx="441" cy="159" r="6" fill="#d6c8a0"/>
+            <path class="focus-door" id="doorGlow" d="M341 57H472V263H341Z" stroke="#c96848" stroke-width="6" fill="none"/>
+            <text class="state-text" x="408" y="280" text-anchor="middle" id="doorStatus">未解锁</text>
+            <rect x="16" y="10" rx="6" width="103" height="25" fill="#fffdf9" stroke="#e0e7df"/>
+            <text x="68" y="27" text-anchor="middle" fill="#36554e" font-size="12" id="keyStatus">钥匙：无</text>
+          </svg>
