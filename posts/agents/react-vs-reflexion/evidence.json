@@ -1,0 +1,47 @@
+[
+  {
+    "id": "react-core",
+    "kind": "method",
+    "claim": "ReAct interleaves reasoning and actions and uses external observations to select further actions.",
+    "source_url": "https://arxiv.org/abs/2210.03629",
+    "locator": "Abstract; method and examples",
+    "status": "verified",
+    "notes": "No numeric comparison is claimed."
+  },
+  {
+    "id": "reflexion-core",
+    "kind": "method",
+    "claim": "Reflexion structures Actor, Evaluator, Self-Reflection, and episodic memory so verbal feedback informs later attempts.",
+    "source_url": "https://arxiv.org/abs/2303.11366",
+    "locator": "Abstract; §3, Algorithm 1",
+    "status": "verified",
+    "notes": "A ReAct-style Actor may be nested in the Reflexion loop."
+  },
+  {
+    "id": "no-weight-update",
+    "kind": "method",
+    "claim": "Verbal reinforcement learning in Reflexion does not require updating the base model parameters.",
+    "source_url": "https://arxiv.org/abs/2303.11366",
+    "locator": "Abstract; Introduction",
+    "status": "verified",
+    "notes": "Distinguishes language-memory adaptation from gradient updates."
+  },
+  {
+    "id": "combined-design",
+    "kind": "derived",
+    "claim": "ReAct and Reflexion can be composed as inner action and outer trial-level feedback loops.",
+    "source_url": "https://arxiv.org/abs/2303.11366",
+    "locator": "Architecture; Actor and episodic memory mechanism",
+    "status": "derived",
+    "notes": "A pedagogical system design interpretation, not a claim of exclusive architectures."
+  },
+  {
+    "id": "toy-room",
+    "kind": "teaching_example",
+    "claim": "A room key opens a painting revealing code 4826; remembering failed door attempts changes trial 2.",
+    "source_url": null,
+    "locator": "Interactive room walkthrough; demo.py",
+    "status": "illustrative",
+    "notes": "Deterministic toy scenario and scripted branches. Not a paper benchmark, LLM experiment, or measured performance."
+  }
+]
