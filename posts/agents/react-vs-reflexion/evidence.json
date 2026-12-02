@@ -39,9 +39,9 @@
     "id": "toy-room",
     "kind": "teaching_example",
     "claim": "A room key opens a painting revealing code 4826; remembering failed door attempts changes trial 2.",
-    "source_url": null,
+    "source_url": "https://github.com/1998x-stack/xm-posts/blob/main/posts/agents/react-vs-reflexion/demo.py",
     "locator": "Interactive room walkthrough; demo.py",
     "status": "illustrative",
-    "notes": "Deterministic toy scenario and scripted branches. Not a paper benchmark, LLM experiment, or measured performance."
+    "notes": "Deterministic toy scenario and scripted branches. Not a paper benchmark, LLM experiment, or measured performance. The cited repository file contains the deterministic toy logic; it is not third-party research evidence."
   }
 ]
