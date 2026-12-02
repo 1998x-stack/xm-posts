@@ -641,5 +641,18 @@
       "importance-sampling",
       "score-centering"
     ]
+  },
+  {
+    "id": "path-first-principles-posttraining-2026",
+    "title": "从示范学习到推理强化学习：SFT、PPO、DPO、GRPO、DAPO 与 GSPO",
+    "posts": [
+      "sft",
+      "ppo",
+      "rlhf",
+      "dpo",
+      "sft-ppo-dpo-guide",
+      "grpo",
+      "grpo-dapo-gspo-guide"
+    ]
   }
 ]

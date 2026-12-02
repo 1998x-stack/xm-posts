@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="clip-higher-title clip-higher-desc" data-export="clip-higher.svg"><title id="clip-higher-title">PPO 与 DAPO 裁剪区间对比</title><desc id="clip-higher-desc">DAPO 的 Clip-Higher 保持下裁剪 0.8，不对称地放宽正优势的上裁剪到 1.28</desc>
+<rect width="760" height="290" rx="15" fill="#f3f9f6"/><text x="26" y="37" font-size="20" font-family="system-ui" font-weight="700" fill="#203035">为什么要把上裁剪放宽？</text>
+<line x1="85" y1="227" x2="700" y2="227" stroke="#91b0a9" stroke-width="3"/><g font-size="15" fill="#4f6b6a" font-family="system-ui" text-anchor="middle"><text x="85" y="253">0.8</text><text x="365" y="253">1.0</text><text x="586" y="253">1.2</text><text x="677" y="253">1.28</text></g>
+<line x1="365" y1="69" x2="365" y2="227" stroke="#d1dbd4" stroke-dasharray="5 5"/><rect x="85" y="92" width="501" height="40" rx="8" fill="#bde5da"/><text x="334" y="118" fill="#164f4b" text-anchor="middle" font-size="17" font-family="system-ui" font-weight="650">原始对称区间 [0.8, 1.2]</text>
+<rect x="85" y="153" width="592" height="40" rx="8" fill="#ffdcc8"/><text x="381" y="179" fill="#84492b" text-anchor="middle" font-size="17" font-family="system-ui" font-weight="650">DAPO 非对称区间 [0.8, 1.28]</text>
+<line x1="586" y1="83" x2="586" y2="211" stroke="#16877c" stroke-width="2"/><line x1="677" y1="145" x2="677" y2="213" stroke="#d06d4d" stroke-width="2"/>
+</svg>

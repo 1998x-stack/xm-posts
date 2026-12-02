@@ -3088,5 +3088,61 @@
       "src": "assets/03-drift-signal-decomposition.svg",
       "caption": "Drift 与 reward-score covariance 的梯度分解"
     }
+  },
+  {
+    "slug": "sft-ppo-dpo-guide",
+    "title": "从模仿到偏好：SFT → PPO → DPO",
+    "subtitle": "从最大似然、策略梯度和 KL 正则化出发，推导三类后训练目标与 DPO 的奖励消元",
+    "category": "training",
+    "topic": "rl-post-training",
+    "status": "published",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "reading_minutes": 27,
+    "tags": [
+      "SFT",
+      "PPO",
+      "DPO",
+      "RLHF",
+      "Maximum Likelihood",
+      "Bradley–Terry",
+      "KL Regularization",
+      "Preference Optimization"
+    ],
+    "summary": "基于 Olah 式渐进推导，以数学教学答案为起点，讲解 SFT 最大似然、偏好奖励建模、PPO Clip、KL 正则化最优策略与 DPO 的归一化常数消去；包含 3 幅独立 SVG、11 组原生 MathML 和多项交互实验。",
+    "paper": "https://arxiv.org/abs/2305.18290",
+    "illustration": "policy-preferences",
+    "cover": {
+      "src": "assets/three-training-paths.svg",
+      "caption": "同一教学问题沿示范学习、奖励强化和直接偏好学习三种路径优化"
+    }
+  },
+  {
+    "slug": "grpo-dapo-gspo-guide",
+    "title": "从组内比较到序列优化：GRPO → DAPO → GSPO",
+    "subtitle": "从策略梯度与组内相对优势，到动态采样、非对称裁剪和序列级几何平均概率比",
+    "category": "training",
+    "topic": "rl-post-training",
+    "status": "published",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "reading_minutes": 32,
+    "tags": [
+      "GRPO",
+      "DAPO",
+      "GSPO",
+      "Reasoning RL",
+      "RLVR",
+      "Clip-Higher",
+      "Group Advantage",
+      "Sequence Ratio"
+    ],
+    "summary": "从二次方程的多条推理轨迹出发，推导 GRPO 的组内优势与 Token 级目标、DAPO 的四项稳定性改进、GSPO 的序列级几何平均比率；包括 4 幅独立 SVG、12 组原生 MathML 和 4 组交互实验，并标注适用边界。",
+    "paper": "https://arxiv.org/abs/2507.18071",
+    "illustration": "sequence-policy",
+    "cover": {
+      "src": "assets/sequence-ratio.svg",
+      "caption": "GSPO 将逐 Token 概率比汇总为序列几何平均后统一裁剪"
+    }
   }
 ]
