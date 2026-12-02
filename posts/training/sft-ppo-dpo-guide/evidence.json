@@ -1,0 +1,45 @@
+{
+  "topic": "SFT → PPO → DPO: a first-principles derivation",
+  "source_kind": "primary_papers",
+  "sources": [
+    {
+      "paper": "Ouyang et al. 2022 InstructGPT",
+      "url": "https://arxiv.org/abs/2203.02155",
+      "locator": "Methods",
+      "claims": [
+        "human demonstration SFT",
+        "reward modeling",
+        "PPO RLHF workflow"
+      ]
+    },
+    {
+      "paper": "Schulman et al. 2017 PPO",
+      "url": "https://arxiv.org/abs/1707.06347",
+      "locator": "§3",
+      "claims": [
+        "clipped surrogate objective"
+      ]
+    },
+    {
+      "paper": "Rafailov et al. 2023 DPO",
+      "url": "https://arxiv.org/abs/2305.18290",
+      "locator": "§4 and appendix",
+      "claims": [
+        "KL regularized optimal policy",
+        "reward reparameterization",
+        "normalizer cancellation",
+        "DPO preference objective"
+      ]
+    }
+  ],
+  "teaching_simplifications": [
+    "probability and reward examples are synthetic",
+    "PPO clipping is an optimization surrogate not a hard probability bound",
+    "DPO exact equivalence requires idealized assumptions"
+  ],
+  "svg_files": [
+    "assets/three-training-paths.svg",
+    "assets/reward-kl-balance.svg",
+    "assets/dpo-normalizer-cancellation.svg"
+  ]
+}

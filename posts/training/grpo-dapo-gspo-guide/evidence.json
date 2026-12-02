@@ -1,0 +1,57 @@
+{
+  "topic": "GRPO → DAPO → GSPO: first-principles derivation",
+  "source_kind": "primary_papers",
+  "sources": [
+    {
+      "paper": "DeepSeekMath 2024",
+      "url": "https://arxiv.org/abs/2402.03300",
+      "locator": "§4.1",
+      "claims": [
+        "group relative advantage",
+        "GRPO group-level objective",
+        "no learned Critic required"
+      ]
+    },
+    {
+      "paper": "DAPO 2025",
+      "url": "https://arxiv.org/abs/2503.14476",
+      "locator": "§3.1–3.4",
+      "claims": [
+        "Clip-Higher",
+        "Dynamic Sampling",
+        "Token-level Loss",
+        "Overlong Reward Shaping"
+      ]
+    },
+    {
+      "paper": "GSPO 2025",
+      "url": "https://arxiv.org/abs/2507.18071",
+      "locator": "Method",
+      "claims": [
+        "sequence-normalized likelihood ratio",
+        "sequence clipping",
+        "MoE empirical stability"
+      ]
+    },
+    {
+      "paper": "PPO 2017",
+      "url": "https://arxiv.org/abs/1707.06347",
+      "locator": "§3",
+      "claims": [
+        "token-level clipped surrogate baseline"
+      ]
+    }
+  ],
+  "teaching_simplifications": [
+    "reward/rate examples are synthetic and not benchmarks",
+    "full sequence product can be extreme",
+    "geometric-mean surrogate is not an exact importance ratio",
+    "group-normalized sample variance is not a universally unbiased value baseline"
+  ],
+  "svg_files": [
+    "assets/group-relative.svg",
+    "assets/clip-higher.svg",
+    "assets/response-token-weight.svg",
+    "assets/sequence-ratio.svg"
+  ]
+}
