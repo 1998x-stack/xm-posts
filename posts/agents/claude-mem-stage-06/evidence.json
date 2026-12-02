@@ -1,0 +1,92 @@
+[
+  {
+    "id": "history",
+    "kind": "history",
+    "claim": "本阶段主题：第6阶段：统一搜索与双标签隐私，历史范围为 v6.0.0—v6.5.3 · 2025-11—12",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Relevant historical release notes",
+    "status": "verified",
+    "notes": "按对应历史版本 Changelog 审阅"
+  },
+  {
+    "id": "feature-01",
+    "kind": "engineering_interpretation",
+    "claim": "集中搜索过滤参数可减少不同工具结果不一致",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 6; 统一 /api/search",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-02",
+    "kind": "engineering_interpretation",
+    "claim": "语义相关性适合找跨语句的历史经验",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 6; Vector-first 检索",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-03",
+    "kind": "engineering_interpretation",
+    "claim": "明确标注不应写入记忆的敏感区段",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 6; private 标签",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-04",
+    "kind": "engineering_interpretation",
+    "claim": "系统注入的历史内容不能当成新事实反复录入",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 6; context 标签",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-05",
+    "kind": "engineering_interpretation",
+    "claim": "从列表索引进一步读取某一条观察记录或会话",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 6; ID Fetch",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-06",
+    "kind": "engineering_interpretation",
+    "claim": "实验版本可以在控制范围内暴露以便检查",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 6; Beta 路径",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-07",
+    "kind": "engineering_interpretation",
+    "claim": "采集和检索需要不同的授权范围",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 6; 分层权限",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-08",
+    "kind": "engineering_interpretation",
+    "claim": "复杂 Worker 更需要明确进程、运行时与路由边界",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 6; 迈向 v7",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "limits",
+    "kind": "limitation",
+    "claim": "统一端点仍要保证时间与项目的权限过滤；精确 ID 与文件路径不能仅依赖向量；只在发送给 LLM 前清理不等于未向服务器传输；仅靠文本标签不足以完成来源鉴别；深度读取仍应在后端重复权限检查；分支标识不能作为安全授权来源；个人数据、项目数据和共享资料应分级；更换运行时会触发跨平台兼容性问题",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Derived engineering limitations",
+    "status": "derived",
+    "notes": "风险分析不等于已在真实部署重现"
+  }
+]

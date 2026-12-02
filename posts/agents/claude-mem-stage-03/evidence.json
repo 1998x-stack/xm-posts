@@ -1,0 +1,92 @@
+[
+  {
+    "id": "history",
+    "kind": "history",
+    "claim": "本阶段主题：第3阶段：JSONL 到 SQLite 的结构化转折，历史范围为 v3.5.4—v3.9.16 · 2025-09—10",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Relevant historical release notes",
+    "status": "verified",
+    "notes": "按对应历史版本 Changelog 审阅"
+  },
+  {
+    "id": "feature-01",
+    "kind": "engineering_interpretation",
+    "claim": "v3.7.1 增加关系型持久化以区分 Session、Memory 和诊断",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Stage 3; SQLite 迁移",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-02",
+    "kind": "engineering_interpretation",
+    "claim": "把记忆绑定 Session 和时间可重建当时的决策顺序",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Stage 3; Session 关联",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-03",
+    "kind": "engineering_interpretation",
+    "claim": "减少摘要输入块大小以避免上下文溢出",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Stage 3; 长会话分块",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-04",
+    "kind": "engineering_interpretation",
+    "claim": "创建时间对辨别新旧方案与最近故障很关键",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Stage 3; 时间过滤",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-05",
+    "kind": "engineering_interpretation",
+    "claim": "语义检索可找到措辞不同的旧问题，关键词适合定位标识符",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Stage 3; 向量与关键词",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-06",
+    "kind": "engineering_interpretation",
+    "claim": "Hook 负责采集事件，MCP 负责 Agent 主动调用记忆能力",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Stage 3; Hook / MCP 分工",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-07",
+    "kind": "engineering_interpretation",
+    "claim": "CLI 状态和时间线改善记忆运行的可见性",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Stage 3; 状态提示",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-08",
+    "kind": "engineering_interpretation",
+    "claim": "查询与进程需求增长后，单次 CLI 不再是理想架构",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Stage 3; 转向服务化",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "limits",
+    "kind": "limitation",
+    "claim": "迁移成功需校验旧 JSONL 的完整性与关联关系；同名项目在不同路径下可能不是同一个仓库；拆分会破坏原因与结果的相邻关系；向量相似度不能替代严格时间条件；向量可能漏掉精确路径和错误代码；不能将工具调用层误作自动采集层；状态灯在线不等于 Observation 已提交；v4 的 Worker 与 FTS5 是下一阶段，不应混写进 v3 功能",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "locator": "Derived engineering limitations",
+    "status": "derived",
+    "notes": "风险分析不等于已在真实部署重现"
+  }
+]

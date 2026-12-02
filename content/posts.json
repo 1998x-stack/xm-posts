@@ -3174,5 +3174,343 @@
       "src": "assets/two-loop-architecture.svg",
       "caption": "上层 ReAct 在单次尝试内反复行动与观察；下层 Reflexion 将任务反馈写成记忆，供下一次尝试复用"
     }
+  },
+  {
+    "slug": "claude-mem-stage-01",
+    "title": "第1阶段：失忆问题与最小记忆闭环",
+    "subtitle": "早期 Claude-Mem 的历史动机是让跨会话的项目结论不再消失。公开 v1 Git 标签未能独立核验，本章只按早期文档回溯设计问题。",
+    "category": "agents",
+    "topic": "memory",
+    "status": "published",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "reading_minutes": 19,
+    "tags": [
+      "Claude-Mem",
+      "Agent Memory",
+      "Stage 1",
+      "Architecture History",
+      "Context Engineering",
+      "Reliability"
+    ],
+    "summary": "第 1 阶段：早期 Claude-Mem 的历史动机是让跨会话的项目结论不再消失。公开 v1 Git 标签未能独立核验，本章只按早期文档回溯设计问题。 八幅原创机制图解析架构差异、状态契约、风险边界及下一阶段的动机。",
+    "paper": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "illustration": "claude-mem-stage-1",
+    "cover": {
+      "src": "assets/04-layers.svg",
+      "caption": "Claude-Mem 第 1 阶段：身份与时间，一条记忆需要项目、会话、发生时刻以及来源类型才能被正确归"
+    }
+  },
+  {
+    "slug": "claude-mem-stage-02",
+    "title": "第2阶段：Hook 驱动的生命周期",
+    "subtitle": "早期项目 README 记载了 /compact、/clear 的触发与新会话的历史加载。公开 v2 标签不能独立核验；本章解释已记录的早期 Hook 设计，不虚构日期。",
+    "category": "agents",
+    "topic": "memory",
+    "status": "published",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "reading_minutes": 19,
+    "tags": [
+      "Claude-Mem",
+      "Agent Memory",
+      "Stage 2",
+      "Architecture History",
+      "Context Engineering",
+      "Reliability"
+    ],
+    "summary": "第 2 阶段：早期项目 README 记载了 /compact、/clear 的触发与新会话的历史加载。公开 v2 标签不能独立核验；本章解释已记录的早期 Hook 设计，不虚构日期。 八幅原创机制图解析架构差异、状态契约、风险边界及下一阶段的动机。",
+    "paper": "https://github.com/thedotmack/claude-mem/blob/v3.5.4/README.md",
+    "illustration": "claude-mem-stage-2",
+    "cover": {
+      "src": "assets/07-funnel.svg",
+      "caption": "Claude-Mem 第 2 阶段：故障可见性，区分 Hook 未触发、Provider 失败和合理的零"
+    }
+  },
+  {
+    "slug": "claude-mem-stage-03",
+    "title": "第3阶段：JSONL 到 SQLite 的结构化转折",
+    "subtitle": "v3 的历史说明记载了早期 Memory Compression、跨会话检索、长文本分块和 v3.7.1 的 SQLite 后端。它为之后的常驻 Worker 奠定了数据基础。",
+    "category": "agents",
+    "topic": "memory",
+    "status": "published",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "reading_minutes": 19,
+    "tags": [
+      "Claude-Mem",
+      "Agent Memory",
+      "Stage 3",
+      "Architecture History",
+      "Context Engineering",
+      "Reliability"
+    ],
+    "summary": "第 3 阶段：v3 的历史说明记载了早期 Memory Compression、跨会话检索、长文本分块和 v3.7.1 的 SQLite 后端。它为之后的常驻 Worker 奠定了数据基础。 八幅原创机制图解析架构差异、状态契约、风险边界及下一阶段的动机。",
+    "paper": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "illustration": "claude-mem-stage-3",
+    "cover": {
+      "src": "assets/02-comparison.svg",
+      "caption": "Claude-Mem 第 3 阶段：Session 关联，把记忆绑定 Session 和时间可重建当时的决策顺序"
+    }
+  },
+  {
+    "slug": "claude-mem-stage-04",
+    "title": "第4阶段：Worker、FTS5 与 MCP 搜索服务",
+    "subtitle": "v4.0.0 将自动 Worker、FTS5 和多个 MCP 搜索入口组合起来，同时引入数据目录迁移与进程生命周期问题。",
+    "category": "agents",
+    "topic": "memory",
+    "status": "published",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "reading_minutes": 19,
+    "tags": [
+      "Claude-Mem",
+      "Agent Memory",
+      "Stage 4",
+      "Architecture History",
+      "Context Engineering",
+      "Reliability"
+    ],
+    "summary": "第 4 阶段：v4.0.0 将自动 Worker、FTS5 和多个 MCP 搜索入口组合起来，同时引入数据目录迁移与进程生命周期问题。 八幅原创机制图解析架构差异、状态契约、风险边界及下一阶段的动机。",
+    "paper": "https://github.com/thedotmack/claude-mem/blob/v4.2.1/CHANGELOG.md",
+    "illustration": "claude-mem-stage-4",
+    "cover": {
+      "src": "assets/05-failure.svg",
+      "caption": "Claude-Mem 第 4 阶段：v3→v4 数据路径，v4.0.0 更改数据位置且未承诺旧库自动迁移"
+    }
+  },
+  {
+    "slug": "claude-mem-stage-05",
+    "title": "第5阶段：Chroma、Viewer 与 Worker v2",
+    "subtitle": "v5 一面增加 Chroma 与实时 Viewer，一面在 v5.2 模块化 Worker；v5.4 则发现工具 Schema 本身消耗 Token，开始使用按需搜索 Skill。",
+    "category": "agents",
+    "topic": "memory",
+    "status": "published",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "reading_minutes": 19,
+    "tags": [
+      "Claude-Mem",
+      "Agent Memory",
+      "Stage 5",
+      "Architecture History",
+      "Context Engineering",
+      "Reliability"
+    ],
+    "summary": "第 5 阶段：v5 一面增加 Chroma 与实时 Viewer，一面在 v5.2 模块化 Worker；v5.4 则发现工具 Schema 本身消耗 Token，开始使用按需搜索 Skill。 八幅原创机制图解析架构差异、状态契约、风险边界及下一阶段的动机。",
+    "paper": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "illustration": "claude-mem-stage-5",
+    "cover": {
+      "src": "assets/08-matrix.svg",
+      "caption": "Claude-Mem 第 5 阶段：隐私挑战，采集越自动，越需要明确用户不希望保存的内容"
+    }
+  },
+  {
+    "slug": "claude-mem-stage-06",
+    "title": "第6阶段：统一搜索与双标签隐私",
+    "subtitle": "v6.2 收束多个搜索路径，v6.4 加入 private 与 claude-mem-context 标记，让采集边界与上下文来源成为可解释的机制。",
+    "category": "agents",
+    "topic": "memory",
+    "status": "published",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "reading_minutes": 19,
+    "tags": [
+      "Claude-Mem",
+      "Agent Memory",
+      "Stage 6",
+      "Architecture History",
+      "Context Engineering",
+      "Reliability"
+    ],
+    "summary": "第 6 阶段：v6.2 收束多个搜索路径，v6.4 加入 private 与 claude-mem-context 标记，让采集边界与上下文来源成为可解释的机制。 八幅原创机制图解析架构差异、状态契约、风险边界及下一阶段的动机。",
+    "paper": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "illustration": "claude-mem-stage-6",
+    "cover": {
+      "src": "assets/03-loop.svg",
+      "caption": "Claude-Mem 第 6 阶段：private 标签，明确标注不应写入记忆的敏感区段"
+    }
+  },
+  {
+    "slug": "claude-mem-stage-07",
+    "title": "第7阶段：Bun 与 Token 经济学",
+    "subtitle": "v7 的重点是运行时与工具经济学：路由分拆、Bun 迁移、时间线格式整理和 get_schema() 都在收缩系统的隐性成本。",
+    "category": "agents",
+    "topic": "memory",
+    "status": "published",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "reading_minutes": 19,
+    "tags": [
+      "Claude-Mem",
+      "Agent Memory",
+      "Stage 7",
+      "Architecture History",
+      "Context Engineering",
+      "Reliability"
+    ],
+    "summary": "第 7 阶段：v7 的重点是运行时与工具经济学：路由分拆、Bun 迁移、时间线格式整理和 get_schema() 都在收缩系统的隐性成本。 八幅原创机制图解析架构差异、状态契约、风险边界及下一阶段的动机。",
+    "paper": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "illustration": "claude-mem-stage-7",
+    "cover": {
+      "src": "assets/06-timeline.svg",
+      "caption": "Claude-Mem 第 7 阶段：Bug Reporter，诊断收集有助于复现环境和版本异常"
+    }
+  },
+  {
+    "slug": "claude-mem-stage-08",
+    "title": "第8阶段：Mode System、多模型与 Cursor",
+    "subtitle": "v8 让记忆对不同业务、语言和模型运行，也通过大规模删减复杂度重新梳理 Session 队列。",
+    "category": "agents",
+    "topic": "memory",
+    "status": "published",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "reading_minutes": 19,
+    "tags": [
+      "Claude-Mem",
+      "Agent Memory",
+      "Stage 8",
+      "Architecture History",
+      "Context Engineering",
+      "Reliability"
+    ],
+    "summary": "第 8 阶段：v8 让记忆对不同业务、语言和模型运行，也通过大规模删减复杂度重新梳理 Session 队列。 八幅原创机制图解析架构差异、状态契约、风险边界及下一阶段的动机。",
+    "paper": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "illustration": "claude-mem-stage-8",
+    "cover": {
+      "src": "assets/01-flow.svg",
+      "caption": "Claude-Mem 第 8 阶段：Mode System，Code 与 Email Investigation 需"
+    }
+  },
+  {
+    "slug": "claude-mem-stage-09",
+    "title": "第9阶段：Live Context 与稳定性修复",
+    "subtitle": "v9 将目录活动写入 CLAUDE.md，并围绕 Worktree、进程泄漏、凭证隔离、外键迁移和事件确认开展密集修复。",
+    "category": "agents",
+    "topic": "memory",
+    "status": "published",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "reading_minutes": 19,
+    "tags": [
+      "Claude-Mem",
+      "Agent Memory",
+      "Stage 9",
+      "Architecture History",
+      "Context Engineering",
+      "Reliability"
+    ],
+    "summary": "第 9 阶段：v9 将目录活动写入 CLAUDE.md，并围绕 Worktree、进程泄漏、凭证隔离、外键迁移和事件确认开展密集修复。 八幅原创机制图解析架构差异、状态契约、风险边界及下一阶段的动机。",
+    "paper": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "illustration": "claude-mem-stage-9",
+    "cover": {
+      "src": "assets/04-layers.svg",
+      "caption": "Claude-Mem 第 9 阶段：孤儿进程，v9.0.8 增加进程注册和异常退出清理"
+    }
+  },
+  {
+    "slug": "claude-mem-stage-10",
+    "title": "第10阶段：OpenClaw 与 AST Smart Explore",
+    "subtitle": "v10 添加 OpenClaw、持久 Chroma MCP、Smart Explore 和多 IDE Installer，工程边界从 Claude Code 插件扩展成跨宿主适配体系。",
+    "category": "agents",
+    "topic": "memory",
+    "status": "published",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "reading_minutes": 19,
+    "tags": [
+      "Claude-Mem",
+      "Agent Memory",
+      "Stage 10",
+      "Architecture History",
+      "Context Engineering",
+      "Reliability"
+    ],
+    "summary": "第 10 阶段：v10 添加 OpenClaw、持久 Chroma MCP、Smart Explore 和多 IDE Installer，工程边界从 Claude Code 插件扩展成跨宿主适配体系。 八幅原创机制图解析架构差异、状态契约、风险边界及下一阶段的动机。",
+    "paper": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "illustration": "claude-mem-stage-10",
+    "cover": {
+      "src": "assets/07-funnel.svg",
+      "caption": "Claude-Mem 第 10 阶段：多 IDE Installer，v10.7 多宿主安装需保持每类宿主路径完整"
+    }
+  },
+  {
+    "slug": "claude-mem-stage-11",
+    "title": "第11阶段：XML 契约与运行时收敛",
+    "subtitle": "v11 很短，却集中收敛了 Observer 的 XML 结果约定、总结触发条件、Chroma 重复 ID 与健康检查竞态。",
+    "category": "agents",
+    "topic": "memory",
+    "status": "published",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "reading_minutes": 19,
+    "tags": [
+      "Claude-Mem",
+      "Agent Memory",
+      "Stage 11",
+      "Architecture History",
+      "Context Engineering",
+      "Reliability"
+    ],
+    "summary": "第 11 阶段：v11 很短，却集中收敛了 Observer 的 XML 结果约定、总结触发条件、Chroma 重复 ID 与健康检查竞态。 八幅原创机制图解析架构差异、状态契约、风险边界及下一阶段的动机。",
+    "paper": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "illustration": "claude-mem-stage-11",
+    "cover": {
+      "src": "assets/02-comparison.svg",
+      "caption": "Claude-Mem 第 11 阶段：失败与零产出，无法解析的自然语言回复应与有效的空观察分开记录"
+    }
+  },
+  {
+    "slug": "claude-mem-stage-12",
+    "title": "第12阶段：Knowledge Agents 与 Worktree Adoption",
+    "subtitle": "v12 交付 24 语言 Smart Explore、Corpus Build/Prime/Query、Worktree Adoption 与 Codex Hook，也暴露 Parser 简化后的一些队列数据风险。",
+    "category": "agents",
+    "topic": "memory",
+    "status": "published",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "reading_minutes": 19,
+    "tags": [
+      "Claude-Mem",
+      "Agent Memory",
+      "Stage 12",
+      "Architecture History",
+      "Context Engineering",
+      "Reliability"
+    ],
+    "summary": "第 12 阶段：v12 交付 24 语言 Smart Explore、Corpus Build/Prime/Query、Worktree Adoption 与 Codex Hook，也暴露 Parser 简化后的一些队列数据风险。 八幅原创机制图解析架构差异、状态契约、风险边界及下一阶段的动机。",
+    "paper": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "illustration": "claude-mem-stage-12",
+    "cover": {
+      "src": "assets/05-failure.svg",
+      "caption": "Claude-Mem 第 12 阶段：Worktree Adoption，合并分支的历史应该被主项目接纳"
+    }
+  },
+  {
+    "slug": "claude-mem-stage-13",
+    "title": "第13阶段：分布式记忆、Work State 与 TeamBrain",
+    "subtitle": "v13 引入可选 Postgres Server Beta、BullMQ Outbox、双向同步、工作状态、Hook Spool、渐进式检索和 TeamBrain；其最值得审计的是不同 Runtime 的可靠性语义。",
+    "category": "agents",
+    "topic": "memory",
+    "status": "published",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "reading_minutes": 19,
+    "tags": [
+      "Claude-Mem",
+      "Agent Memory",
+      "Stage 13",
+      "Architecture History",
+      "Context Engineering",
+      "Reliability"
+    ],
+    "summary": "第 13 阶段：v13 引入可选 Postgres Server Beta、BullMQ Outbox、双向同步、工作状态、Hook Spool、渐进式检索和 TeamBrain；其最值得审计的是不同 Runtime 的可靠性语义。 八幅原创机制图解析架构差异、状态契约、风险边界及下一阶段的动机。",
+    "paper": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "illustration": "claude-mem-stage-13",
+    "cover": {
+      "src": "assets/08-matrix.svg",
+      "caption": "Claude-Mem 第 13 阶段：TeamBrain，v13.40 支持按项目共享与 Team Brief，v"
+    }
   }
 ]

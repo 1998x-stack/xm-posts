@@ -1,0 +1,92 @@
+[
+  {
+    "id": "history",
+    "kind": "history",
+    "claim": "本阶段主题：第8阶段：Mode System、多模型与 Cursor，历史范围为 v8.0.0—v8.5.10 · 2025-12—2026-01",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Relevant historical release notes",
+    "status": "verified",
+    "notes": "按对应历史版本 Changelog 审阅"
+  },
+  {
+    "id": "feature-01",
+    "kind": "engineering_interpretation",
+    "claim": "Code 与 Email Investigation 需要不同的观察类型",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 8; Mode System",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-02",
+    "kind": "engineering_interpretation",
+    "claim": "v8.0 的历史说明包括多语言记忆能力",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 8; 多语种模式",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-03",
+    "kind": "engineering_interpretation",
+    "claim": "v8.2 增加独立 Gemini REST 提取路径",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 8; Gemini Provider",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-04",
+    "kind": "engineering_interpretation",
+    "claim": "兼容模型调用让用户控制服务价格和模型",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 8; OpenRouter",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-05",
+    "kind": "engineering_interpretation",
+    "claim": "v8.5 引入 Cursor Hook 事件和规则文件上下文",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 8; Cursor 采集",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-06",
+    "kind": "engineering_interpretation",
+    "claim": "删除重复 Session 恢复分支有助于减轻竞态",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 8; v8.1 去复杂化",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-07",
+    "kind": "engineering_interpretation",
+    "claim": "v8.5.6—7 把 Context Builder 等责任拆分",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 8; Worker 模块重构",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "feature-08",
+    "kind": "engineering_interpretation",
+    "claim": "Passive Search 可能忽略当前目录最相关的历史",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Stage 8; 迈向 Live Context",
+    "status": "derived",
+    "notes": "主题叙述与 SVG 为历史变更的教学性重建，需与实际代码实现区分"
+  },
+  {
+    "id": "limits",
+    "kind": "limitation",
+    "claim": "模式可动态扩展时数据库静态 CHECK 会造成拒写；翻译不得改写变量名、路径和证据；429、鉴权和网络故障都不能当空结果；更换供应商也意味着数据发送位置变化；不同 IDE 的会话和工具 ID 需要显式归一化；不保留可重放原始事件时删队列会产生数据风险；组件边界仍应统一 Claim/ACK 契约；v9 使用文件夹上下文和 Worktree 感知",
+    "source_url": "https://github.com/thedotmack/claude-mem/blob/v14.0.0/CHANGELOG.md",
+    "locator": "Derived engineering limitations",
+    "status": "derived",
+    "notes": "风险分析不等于已在真实部署重现"
+  }
+]
