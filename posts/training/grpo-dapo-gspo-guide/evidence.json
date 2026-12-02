@@ -1,57 +1,92 @@
-{
-  "topic": "GRPO → DAPO → GSPO: first-principles derivation",
-  "source_kind": "primary_papers",
-  "sources": [
-    {
-      "paper": "DeepSeekMath 2024",
-      "url": "https://arxiv.org/abs/2402.03300",
-      "locator": "§4.1",
-      "claims": [
-        "group relative advantage",
-        "GRPO group-level objective",
-        "no learned Critic required"
-      ]
-    },
-    {
-      "paper": "DAPO 2025",
-      "url": "https://arxiv.org/abs/2503.14476",
-      "locator": "§3.1–3.4",
-      "claims": [
-        "Clip-Higher",
-        "Dynamic Sampling",
-        "Token-level Loss",
-        "Overlong Reward Shaping"
-      ]
-    },
-    {
-      "paper": "GSPO 2025",
-      "url": "https://arxiv.org/abs/2507.18071",
-      "locator": "Method",
-      "claims": [
-        "sequence-normalized likelihood ratio",
-        "sequence clipping",
-        "MoE empirical stability"
-      ]
-    },
-    {
-      "paper": "PPO 2017",
-      "url": "https://arxiv.org/abs/1707.06347",
-      "locator": "§3",
-      "claims": [
-        "token-level clipped surrogate baseline"
-      ]
-    }
-  ],
-  "teaching_simplifications": [
-    "reward/rate examples are synthetic and not benchmarks",
-    "full sequence product can be extreme",
-    "geometric-mean surrogate is not an exact importance ratio",
-    "group-normalized sample variance is not a universally unbiased value baseline"
-  ],
-  "svg_files": [
-    "assets/group-relative.svg",
-    "assets/clip-higher.svg",
-    "assets/response-token-weight.svg",
-    "assets/sequence-ratio.svg"
-  ]
-}
+[
+  {
+    "id": "G1",
+    "claim": "DeepSeekMath GRPO replaces a learned Critic with within-prompt group-relative reward advantages.",
+    "kind": "paper",
+    "source_url": "https://arxiv.org/abs/2402.03300",
+    "locator": "§4.1 Group Relative Policy Optimization",
+    "status": "verified",
+    "notes": "GRPO may still use reward and reference models; 'without Critic' does not imply 'without reward model'."
+  },
+  {
+    "id": "G2",
+    "claim": "Original GRPO uses PPO-type token probability ratios and clipping with a KL regularizer.",
+    "kind": "paper",
+    "source_url": "https://arxiv.org/abs/2402.03300",
+    "locator": "§4.1 objective",
+    "status": "verified",
+    "notes": "The tutorial suppresses some expectation/KL details when isolating the weighting structure."
+  },
+  {
+    "id": "G3",
+    "claim": "A group of two correct and two incorrect rollouts standardizes to advantages +1,+1,-1,-1.",
+    "kind": "derivation",
+    "source_url": "https://arxiv.org/abs/2402.03300",
+    "locator": "§4.1 standardized reward example",
+    "status": "derived",
+    "notes": "Deterministic toy calculation with population standard deviation, not an empirical model result."
+  },
+  {
+    "id": "G4",
+    "claim": "DAPO Clip-Higher uses independently configured upper and lower clip bounds.",
+    "kind": "paper",
+    "source_url": "https://arxiv.org/abs/2503.14476",
+    "locator": "§3.1 Clip-Higher",
+    "status": "verified",
+    "notes": "The example 0.20/0.28 is a paper-specific configuration, not a general optimum."
+  },
+  {
+    "id": "G5",
+    "claim": "DAPO Dynamic Sampling removes all-correct/all-incorrect groups to keep effective group-advantage signals.",
+    "kind": "paper",
+    "source_url": "https://arxiv.org/abs/2503.14476",
+    "locator": "§3.2 Dynamic Sampling",
+    "status": "verified",
+    "notes": "For non-binary rewards, the defining criterion is group advantage/variance, not literal correct count."
+  },
+  {
+    "id": "G6",
+    "claim": "DAPO Token-level Policy Gradient Loss normalizes by total valid response tokens.",
+    "kind": "paper",
+    "source_url": "https://arxiv.org/abs/2503.14476",
+    "locator": "§3.3 Token-Level Policy Gradient Loss",
+    "status": "verified",
+    "notes": "Per-token aggregation weights long responses more in total, but does not imply larger final gradients in proportion."
+  },
+  {
+    "id": "G7",
+    "claim": "DAPO soft length punishment and overlong filtering handle truncation and reward noise.",
+    "kind": "paper",
+    "source_url": "https://arxiv.org/abs/2503.14476",
+    "locator": "§3.4 Overlong Reward Shaping",
+    "status": "verified",
+    "notes": "Filtering and reward shaping are separate mechanisms."
+  },
+  {
+    "id": "G8",
+    "claim": "GSPO uses the length-normalized geometric mean of per-token ratios for its sequence-level clipped surrogate.",
+    "kind": "paper",
+    "source_url": "https://arxiv.org/abs/2507.18071",
+    "locator": "Method section",
+    "status": "verified",
+    "notes": "The geometric mean is not the exact full-sequence importance sampling ratio."
+  },
+  {
+    "id": "G9",
+    "claim": "In an illustrative constant-ratio scenario, full product is 1.01^1000 while geometric mean remains 1.01.",
+    "kind": "derivation",
+    "source_url": "https://arxiv.org/abs/2507.18071",
+    "locator": "Geometric-mean sequence ratio definition",
+    "status": "illustrative",
+    "notes": "Analytic toy example isolates sequence-length behavior, not a measured training effect."
+  },
+  {
+    "id": "G10",
+    "claim": "Near rollout policy and without clipping/regularization, GRPO token-mean and GSPO geometric-mean objectives have matching local gradients.",
+    "kind": "derivation",
+    "source_url": "https://arxiv.org/abs/2507.18071",
+    "locator": "Method formula compared with DeepSeekMath §4.1",
+    "status": "derived",
+    "notes": "Equality is conditional on same sampled trajectory/advantage and evaluation at the old policy."
+  }
+]
